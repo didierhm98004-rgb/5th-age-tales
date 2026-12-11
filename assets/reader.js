@@ -1,0 +1,409 @@
+/**
+ * 5th Age Tales comic reader.
+ *
+ * The character page sets window.TALE before this file loads:
+ *
+ *   window.TALE = {
+ *     id: "baelfyre",
+ *     name: "Baelfyre",
+ *     title: "The Tale of Baelfyre",
+ *     home: "../",          // optional, relative to the character page
+ *     pages: [
+ *       {
+ *         subtitle: "Origin",
+ *         src: "../images/baelfyre_p1.jpg",  // relative to the character page
+ *         frames: "1–8",                     // optional
+ *         width: 2200,                       // optional, stabilizes layout
+ *         height: 4723
+ *       }
+ *     ]
+ *   };
+ *
+ * The open page is read from ?page=2, then from #2 or #page-2.
+ * Page 1 is the default. Choosing a page writes ?page=N (page 1 omits it).
+ */
+(function () {
+  "use strict";
+
+  var tale = window.TALE;
+  var root = document.getElementById("reader");
+  if (!root) return;
+
+  if (!tale || !Array.isArray(tale.pages) || tale.pages.length === 0) {
+    var failure = document.createElement("p");
+    failure.className = "reader-error";
+    failure.textContent = "This tale has no pages configured.";
+    root.appendChild(failure);
+    return;
+  }
+
+  var pages = tale.pages;
+  var total = pages.length;
+  var current = 0;
+  var imageToken = 0;
+  var ZOOM_KEY = "5th-age-tales-zoom";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+
+  function el(tag, attrs) {
+    var node = document.createElement(tag);
+    if (!attrs) return node;
+    Object.keys(attrs).forEach(function (key) {
+      var value = attrs[key];
+      if (value == null || value === false) return;
+      if (key === "class") node.className = value;
+      else if (key === "text") node.textContent = value;
+      else node.setAttribute(key, value === true ? "" : String(value));
+    });
+    return node;
+  }
+
+  function append(parent) {
+    for (var i = 1; i < arguments.length; i += 1) {
+      if (arguments[i]) parent.appendChild(arguments[i]);
+    }
+    return parent;
+  }
+
+  function safeHref(href) {
+    if (typeof href !== "string" || /^\s*javascript:/i.test(href)) return "../";
+    return href;
+  }
+
+  function clampPage(value) {
+    var n = Number.parseInt(value, 10);
+    if (!Number.isFinite(n) || n < 1 || n > total) return null;
+    return n;
+  }
+
+  function readRequestedPage() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.has("page")) {
+      return clampPage(params.get("page")) || 1;
+    }
+    var hash = "";
+    try {
+      hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    } catch (error) {
+      hash = window.location.hash.replace(/^#/, "");
+    }
+    if (!hash) return 1;
+    var match = hash.match(/^(?:page[-=])?(\d+)$/i);
+    if (!match) return 1;
+    return clampPage(match[1]) || 1;
+  }
+
+  function urlFor(page) {
+    var url = new URL(window.location.href);
+    url.hash = "";
+    if (page <= 1) url.searchParams.delete("page");
+    else url.searchParams.set("page", String(page));
+    return url;
+  }
+
+  function sameUrl(url) {
+    return (
+      url.pathname === window.location.pathname &&
+      url.search === window.location.search &&
+      url.hash === window.location.hash
+    );
+  }
+
+  function storedZoom() {
+    try {
+      return window.sessionStorage.getItem(ZOOM_KEY) === "full" ? "full" : "fit";
+    } catch (error) {
+      return "fit";
+    }
+  }
+
+  var home = safeHref(tale.home || "../");
+  var pagers = [];
+
+  var live = el("p", { class: "sr-only", "aria-live": "polite" });
+  var topbarInner = el("div", { class: "topbar-inner" });
+  append(
+    topbarInner,
+    el("a", { class: "brand", href: home, text: "5th Age Tales" }),
+    el("span", { class: "crumb", "aria-hidden": "true", text: "/" }),
+    el("span", { class: "crumb-current", text: tale.name || tale.title || "Tale" })
+  );
+  var topbar = el("header", { class: "topbar" });
+  topbar.appendChild(topbarInner);
+
+  var subtitle = el("p", { class: "subtitle", id: "subtitle" });
+  var taleHead = el("header", { class: "tale-head" });
+  append(
+    taleHead,
+    el("h1", { text: tale.title || tale.name || "Tale" }),
+    subtitle
+  );
+
+  var img = el("img", { id: "page-image", alt: "", decoding: "async" });
+  var captionPage = el("span", { class: "cap-page" });
+  var captionFrames = el("span", { class: "cap-frames" });
+  var caption = el("figcaption");
+  append(caption, captionPage, captionFrames);
+  var zoomHint = el("p", { class: "zoom-hint", hidden: true, text: "Full resolution. Arrow keys pan this sheet and turn the page at the edge. Scrolling past the sheet reaches the page controls." });
+  var errorNote = el("p", { class: "error-note", role: "alert", hidden: true });
+  var stage = el("figure", { class: "stage is-fit", id: "comic", tabindex: "-1" });
+  append(stage, zoomHint, img, caption, errorNote);
+
+  function makeButton(className, label, accessibleName) {
+    var button = el("button", { type: "button", class: className, "aria-label": accessibleName });
+    button.textContent = label;
+    return button;
+  }
+
+  function makePager(navLabel) {
+    var prev = makeButton("prev", "← Previous", "Previous page");
+    var next = makeButton("next", "Next →", "Next page");
+    var count = el("p", { class: "count" });
+    var jump = el("div", { class: "jump", role: "group", "aria-label": "Page numbers" });
+    var buttons = pages.map(function (page, index) {
+      var number = index + 1;
+      var button = el("button", {
+        type: "button",
+        class: "page-num",
+        text: String(number),
+        "aria-label": "Page " + number + (page.subtitle ? ", " + page.subtitle : "")
+      });
+      button.addEventListener("click", function () {
+        go(number);
+      });
+      jump.appendChild(button);
+      return button;
+    });
+    var fit = el("button", { type: "button", class: "zoom-fit", text: "Fit width", "aria-pressed": "true" });
+    var full = el("button", { type: "button", class: "zoom-full", text: "Full size", "aria-pressed": "false" });
+    var zoom = el("div", { class: "zoom", role: "group", "aria-label": "Image size" });
+    append(zoom, fit, full);
+    fit.addEventListener("click", function () { applyZoom("fit"); });
+    full.addEventListener("click", function () { applyZoom("full"); });
+    prev.addEventListener("click", function () { go(current - 1); });
+    next.addEventListener("click", function () { go(current + 1); });
+
+    var nav = el("nav", { class: "pager", "aria-label": navLabel });
+    append(nav, prev, count, jump, next, zoom);
+    return { nav: nav, prev: prev, next: next, count: count, buttons: buttons, fit: fit, full: full };
+  }
+
+  var topPager = makePager("Page controls");
+  var bottomPager = makePager("Page controls, below the comic");
+  pagers.push(topPager, bottomPager);
+
+  var note = el("p", { class: "cite-note" });
+  note.appendChild(document.createTextNode("Reference an edit as "));
+  var plate = el("strong", { text: "Page N · Frame N" });
+  note.appendChild(plate);
+  note.appendChild(document.createTextNode(". Frame numbers are the small numerals in the corner of each panel. Left and right arrow keys turn the page. In full size they pan the sheet first, then turn the page at the edge."));
+
+  var main = el("main", { class: "shell" });
+  append(main, taleHead, topPager.nav, stage, bottomPager.nav, note);
+
+  append(
+    root,
+    el("a", { class: "skip", href: "#comic", text: "Skip to comic" }),
+    live,
+    topbar,
+    main
+  );
+
+  function applyZoom(mode) {
+    var full = mode === "full";
+    stage.classList.toggle("is-full", full);
+    stage.classList.toggle("is-fit", !full);
+    zoomHint.hidden = !full;
+    if (full) stage.scrollTo(0, 0);
+    pagers.forEach(function (pager) {
+      pager.fit.setAttribute("aria-pressed", full ? "false" : "true");
+      pager.full.setAttribute("aria-pressed", full ? "true" : "false");
+    });
+    try {
+      window.sessionStorage.setItem(ZOOM_KEY, full ? "full" : "fit");
+    } catch (error) {
+      /* Private mode can refuse storage; the toggle still works for this view. */
+    }
+    if (full && current) scrollToRead();
+  }
+
+  function scrollToRead() {
+    stage.scrollTo(0, 0);
+    try {
+      stage.focus({ preventScroll: true });
+    } catch (error) {
+      stage.focus();
+    }
+    taleHead.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start"
+    });
+  }
+
+  function panFullSize(direction) {
+    if (!stage.classList.contains("is-full")) return false;
+    var max = stage.scrollWidth - stage.clientWidth;
+    if (max <= 2) return false;
+    var step = Math.max(80, Math.round(stage.clientWidth * 0.4));
+    if (direction < 0) {
+      if (stage.scrollLeft <= 2) return false;
+      stage.scrollLeft = Math.max(0, stage.scrollLeft - step);
+      return true;
+    }
+    if (stage.scrollLeft >= max - 2) return false;
+    stage.scrollLeft = Math.min(max, stage.scrollLeft + step);
+    return true;
+  }
+
+  function altFor(page, number) {
+    var parts = [tale.title || tale.name || "Comic", "page " + number];
+    if (page.subtitle) parts.push(page.subtitle);
+    if (page.frames) parts.push("frames " + page.frames);
+    return parts.join(", ");
+  }
+
+  function setCount(node, number) {
+    node.replaceChildren(
+      document.createTextNode("Page "),
+      el("strong", { text: String(number) }),
+      document.createTextNode(" of " + total)
+    );
+  }
+
+  function preload(index) {
+    var page = pages[index];
+    if (!page || !page.src) return;
+    var probe = new Image();
+    probe.src = page.src;
+  }
+
+  function showImage(page, number) {
+    var token = ++imageToken;
+    stage.classList.add("is-loading");
+    stage.classList.remove("is-error");
+    stage.setAttribute("aria-busy", "true");
+    errorNote.hidden = true;
+    errorNote.textContent = "";
+    img.alt = altFor(page, number);
+    if (page.width) img.width = page.width;
+    if (page.height) img.height = page.height;
+
+    function finish() {
+      if (token !== imageToken) return;
+      stage.classList.remove("is-loading");
+      stage.classList.remove("is-error");
+      stage.removeAttribute("aria-busy");
+      errorNote.hidden = true;
+      errorNote.textContent = "";
+    }
+
+    function fail() {
+      if (token !== imageToken) return;
+      stage.classList.remove("is-loading");
+      stage.classList.add("is-error");
+      stage.removeAttribute("aria-busy");
+      errorNote.hidden = false;
+      errorNote.textContent = "Could not load this page (" + page.src + ").";
+    }
+
+    var nextSrc = page.src;
+    var sameSrc = img.getAttribute("src") === nextSrc;
+    img.onload = function () { finish(); };
+    img.onerror = function () { fail(); };
+    if (!sameSrc) img.src = nextSrc;
+    if (img.complete) {
+      if (img.naturalWidth > 0) finish();
+      else fail();
+    }
+  }
+
+  function show(page, options) {
+    var number = page < 1 || page > total ? 1 : page;
+    var entry = pages[number - 1] || {};
+    current = number;
+    root.dataset.page = String(number);
+    root.dataset.pages = String(total);
+    root.dataset.subtitle = entry.subtitle || "";
+
+    subtitle.textContent = entry.subtitle || "";
+    captionPage.textContent = entry.subtitle
+      ? "Page " + number + " · " + entry.subtitle
+      : "Page " + number;
+    captionFrames.textContent = entry.frames ? "Frames " + entry.frames : "";
+    document.title = (entry.subtitle ? entry.subtitle + " · " : "") +
+      (tale.title || tale.name || "Tale") + " — 5th Age Tales";
+
+    pagers.forEach(function (pager) {
+      pager.prev.disabled = number === 1;
+      pager.next.disabled = number === total;
+      setCount(pager.count, number);
+      pager.buttons.forEach(function (button, index) {
+        if (index + 1 === number) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+    });
+
+    live.textContent = "Page " + number + " of " + total +
+      (entry.subtitle ? ", " + entry.subtitle : "");
+
+    if (entry.src) showImage(entry, number);
+    else {
+      img.removeAttribute("src");
+      stage.classList.add("is-error");
+      errorNote.hidden = false;
+      errorNote.textContent = "This page has no image path.";
+    }
+
+    preload(number - 2);
+    preload(number);
+
+    if (options.history === "push" || options.history === "replace") {
+      var url = urlFor(number);
+      if (!sameUrl(url)) {
+        var state = { page: number };
+        if (options.history === "push") history.pushState(state, "", url);
+        else history.replaceState(state, "", url);
+      }
+    }
+
+    if (options.scroll) scrollToRead();
+  }
+
+  function go(page) {
+    if (page < 1 || page > total || page === current) return;
+    show(page, { history: "push", scroll: true });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.defaultPrevented) return;
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    var target = event.target;
+    var tag = target && target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (target && target.isContentEditable) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    var direction = event.key === "ArrowLeft" ? -1 : 1;
+    if (panFullSize(direction)) {
+      event.preventDefault();
+      return;
+    }
+    if (event.repeat) return;
+    var next = current + direction;
+    if (next < 1 || next > total) return;
+    event.preventDefault();
+    go(next);
+  });
+
+  window.addEventListener("popstate", function () {
+    show(readRequestedPage(), { history: "none", scroll: true });
+  });
+
+  applyZoom(storedZoom());
+
+  var initial = readRequestedPage();
+  var initialMode = sameUrl(urlFor(initial)) ? "none" : "replace";
+  show(initial, { history: initialMode, scroll: false });
+})();

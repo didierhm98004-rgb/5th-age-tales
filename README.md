@@ -1,1 +1,50 @@
-# 5th-age-tales
+# 5th Age Tales
+
+Static character-comic reader. No build step and no dependencies. GitHub Pages serves this repository from the root.
+
+## GitHub Pages
+
+1. Open **Settings → Pages**.
+2. Branch: **main**.
+3. Folder: **/ (root)**.
+
+`.nojekyll` is in the repository root so Pages does not run Jekyll.
+
+Published URL: `https://didierhm98004-rgb.github.io/5th-age-tales/`
+
+Every link and image path is relative, so the same files work under that project subpath and from a local static server. From the repository root:
+
+```bash
+python3 -m http.server
+```
+
+## Read
+
+- `/` — landing page, with cards for each tale
+- `/baelfyre/` — The Tale of Baelfyre, opening on page 1. Share a page with `?page=2`
+- `/ember/` — The Tale of Ember, opening on page 1
+
+Cite a panel as `Page N · Frame N`. The frame number is the small numeral in the corner of each panel. **Full size** shows the page at full resolution so those numerals can be read.
+
+## Add a page
+
+1. Save the image as `images/<codename>_p<N>.jpg`, for example `images/baelfyre_p4.jpg`.
+2. Append one object to `window.TALE.pages` in that character's `index.html`:
+
+```js
+{
+  subtitle: "Chapter title",
+  src: "../images/baelfyre_p4.jpg",
+  frames: "1–8",
+  width: 2200,
+  height: 4700
+}
+```
+
+`src` is relative to the character folder. Previous, Next, the page count, and the numbered buttons all come from this list.
+
+## Add a character
+
+1. Copy `ember/` to a new folder, for example `mira/`.
+2. Replace `window.TALE` in `mira/index.html`, and add the images under `images/`.
+3. Add a card on `index.html` that links to `./mira/`.

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Tale of Baelfyre — 5th Age Tales</title>
+  <meta name="description" content="The Tale of Baelfyre. Page 1 is Origin. Share any page with ?page=2.">
+  <meta name="theme-color" content="#0e0d0c">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/reader.css">
+</head>
+<body>
+  <div id="reader"></div>
+  <noscript>
+    <div class="shell noscript">
+      <p>JavaScript is off, so page turning is unavailable. Page 1, Origin, is shown below.</p>
+      <img src="../images/baelfyre_p1.jpg" alt="The Tale of Baelfyre, page 1, Origin, frames 1–8" width="2200" height="4723">
+    </div>
+  </noscript>
+  <!--
+    Add a page by appending one object to pages and saving the file as
+    ../images/baelfyre_pN.jpg. Paths are relative to this folder.
+  -->
+  <script>
+    window.TALE = {
+      id: "baelfyre",
+      name: "Baelfyre",
+      title: "The Tale of Baelfyre",
+      home: "../",
+      pages: [
+        {
+          subtitle: "Origin",
+          src: "../images/baelfyre_p1.jpg",
+          frames: "1–8",
+          width: 2200,
+          height: 4723
+        },
+        {
+          subtitle: "The Road West",
+          src: "../images/baelfyre_p2.jpg",
+          frames: "1–7",
+          width: 2200,
+          height: 3753
+        },
+        {
+          subtitle: "Ambush East of Yartar",
+          src: "../images/baelfyre_p3.jpg",
+          frames: "1–8",
+          width: 2200,
+          height: 4753
+        }
+      ]
+    };
+  </script>
+  <script src="../assets/reader.js"></script>
+</body>
+</html>
