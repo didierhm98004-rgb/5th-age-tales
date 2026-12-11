@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Tale of Ember — 5th Age Tales</title>
+  <meta name="description" content="The Tale of Ember. Page 1 is Origin.">
+  <meta name="theme-color" content="#0e0d0c">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/reader.css">
+</head>
+<body>
+  <div id="reader"></div>
+  <noscript>
+    <div class="shell noscript">
+      <p>JavaScript is off, so page turning is unavailable. Page 1, Origin, is shown below.</p>
+      <img src="../images/ember_p1.jpg" alt="The Tale of Ember, page 1, Origin, frames 1–8" width="2200" height="4589">
+    </div>
+  </noscript>
+  <!--
+    Add a page by appending one object to pages and saving the file as
+    ../images/ember_pN.jpg. Paths are relative to this folder.
+    With a single page, Previous and Next stay visible and disabled.
+  -->
+  <script>
+    window.TALE = {
+      id: "ember",
+      name: "Ember",
+      title: "The Tale of Ember",
+      home: "../",
+      pages: [
+        {
+          subtitle: "Origin",
+          src: "../images/ember_p1.jpg",
+          frames: "1–8",
+          width: 2200,
+          height: 4589
+        }
+      ]
+    };
+  </script>
+  <script src="../assets/reader.js"></script>
+</body>
+</html>
