@@ -147,7 +147,7 @@
   var captionFrames = el("span", { class: "cap-frames" });
   var caption = el("figcaption");
   append(caption, captionPage, captionFrames);
-  var zoomHint = el("p", { class: "zoom-hint", hidden: true, text: "Full resolution. Scroll inside the page to read the corner frame numbers." });
+  var zoomHint = el("p", { class: "zoom-hint", hidden: true, text: "Full resolution. Arrow keys pan this sheet and turn the page at the edge. Scrolling past the sheet reaches the page controls." });
   var errorNote = el("p", { class: "error-note", role: "alert", hidden: true });
   var stage = el("figure", { class: "stage is-fit", id: "comic", tabindex: "-1" });
   append(stage, zoomHint, img, caption, errorNote);
@@ -199,7 +199,7 @@
   note.appendChild(document.createTextNode("Reference an edit as "));
   var plate = el("strong", { text: "Page N · Frame N" });
   note.appendChild(plate);
-  note.appendChild(document.createTextNode(". Frame numbers are the small numerals in the corner of each panel. Left and right arrow keys turn the page."));
+  note.appendChild(document.createTextNode(". Frame numbers are the small numerals in the corner of each panel. Left and right arrow keys turn the page. In full size they pan the sheet first, then turn the page at the edge."));
 
   var main = el("main", { class: "shell" });
   append(main, taleHead, topPager.nav, stage, bottomPager.nav, note);
@@ -227,12 +227,35 @@
     } catch (error) {
       /* Private mode can refuse storage; the toggle still works for this view. */
     }
-    if (full && current) {
-      stage.scrollIntoView({
-        behavior: reduceMotion ? "auto" : "smooth",
-        block: "start"
-      });
+    if (full && current) scrollToRead();
+  }
+
+  function scrollToRead() {
+    stage.scrollTo(0, 0);
+    try {
+      stage.focus({ preventScroll: true });
+    } catch (error) {
+      stage.focus();
     }
+    taleHead.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start"
+    });
+  }
+
+  function panFullSize(direction) {
+    if (!stage.classList.contains("is-full")) return false;
+    var max = stage.scrollWidth - stage.clientWidth;
+    if (max <= 2) return false;
+    var step = Math.max(80, Math.round(stage.clientWidth * 0.4));
+    if (direction < 0) {
+      if (stage.scrollLeft <= 2) return false;
+      stage.scrollLeft = Math.max(0, stage.scrollLeft - step);
+      return true;
+    }
+    if (stage.scrollLeft >= max - 2) return false;
+    stage.scrollLeft = Math.min(max, stage.scrollLeft + step);
+    return true;
   }
 
   function altFor(page, number) {
@@ -286,10 +309,15 @@
       errorNote.textContent = "Could not load this page (" + page.src + ").";
     }
 
+    var nextSrc = page.src;
+    var sameSrc = img.getAttribute("src") === nextSrc;
     img.onload = function () { finish(); };
     img.onerror = function () { fail(); };
-    img.src = page.src;
-    if (img.complete && img.naturalWidth > 0) finish();
+    if (!sameSrc) img.src = nextSrc;
+    if (img.complete) {
+      if (img.naturalWidth > 0) finish();
+      else fail();
+    }
   }
 
   function show(page, options) {
@@ -341,18 +369,7 @@
       }
     }
 
-    if (options.scroll) {
-      stage.scrollTo(0, 0);
-      try {
-        stage.focus({ preventScroll: true });
-      } catch (error) {
-        stage.focus();
-      }
-      stage.scrollIntoView({
-        behavior: reduceMotion ? "auto" : "smooth",
-        block: "start"
-      });
-    }
+    if (options.scroll) scrollToRead();
   }
 
   function go(page) {
@@ -361,19 +378,23 @@
   }
 
   document.addEventListener("keydown", function (event) {
-    if (event.defaultPrevented || event.repeat) return;
+    if (event.defaultPrevented) return;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     var target = event.target;
     var tag = target && target.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
     if (target && target.isContentEditable) return;
-    if (event.key === "ArrowLeft") {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    var direction = event.key === "ArrowLeft" ? -1 : 1;
+    if (panFullSize(direction)) {
       event.preventDefault();
-      go(current - 1);
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      go(current + 1);
+      return;
     }
+    if (event.repeat) return;
+    var next = current + direction;
+    if (next < 1 || next > total) return;
+    event.preventDefault();
+    go(next);
   });
 
   window.addEventListener("popstate", function () {

@@ -275,6 +275,7 @@ a.brand:focus-visible,
 .tale-head {
   padding-top: 28px;
   margin-bottom: 16px;
+  scroll-margin-top: 12px;
 }
 
 .tale-head h1 {
@@ -435,9 +436,8 @@ a.brand:focus-visible,
 
 .stage.is-full {
   overflow: auto;
-  max-height: calc(100vh - 32px);
-  max-height: calc(100dvh - 32px);
-  overscroll-behavior: contain;
+  max-height: calc(100vh - 18rem);
+  max-height: calc(100dvh - 18rem);
 }
 
 .stage.is-full img {
@@ -548,6 +548,11 @@ a.brand:focus-visible,
 
   .pager .zoom {
     justify-self: end;
+  }
+
+  .stage.is-full {
+    max-height: calc(100vh - 11rem);
+    max-height: calc(100dvh - 11rem);
   }
 }
 
