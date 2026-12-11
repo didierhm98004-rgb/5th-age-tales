@@ -148,20 +148,9 @@ a.brand:focus-visible,
   padding: 42px 0 8px;
 }
 
-.eyebrow,
-.tale-card-kicker {
-  margin: 0 0 8px;
-  color: var(--gold);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
 .intro h1,
 .tale-head h1,
-.tale-card-name,
-.cite h2 {
+.tale-card-name {
   font-family: var(--serif);
   font-weight: 500;
 }
@@ -173,16 +162,11 @@ a.brand:focus-visible,
   line-height: 0.95;
 }
 
-.lede,
-.cite p {
-  margin: 0;
+.lede {
+  margin: 0 0 28px;
   max-width: 38rem;
   color: var(--muted);
   font-size: 1.02rem;
-}
-
-.lede {
-  margin-bottom: 28px;
 }
 
 .tale-grid {
@@ -208,16 +192,16 @@ a.brand:focus-visible,
 
 .tale-card-art {
   display: block;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: #d8cfc0;
+  background: #1a1816;
 }
 
 .tale-card-art img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 8%;
+  object-position: center 20%;
   transition: transform 420ms ease;
 }
 
@@ -239,37 +223,18 @@ a.brand:focus-visible,
   line-height: 1.05;
 }
 
-.tale-card-title,
-.tale-card-pages {
+.tale-card-pages,
+.tale-card-title {
   color: var(--muted);
 }
 
-.tale-card-title {
-  font-size: 0.98rem;
-}
-
 .tale-card-pages {
-  margin-top: 6px;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
 }
 
-.cite {
-  margin-top: 28px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-}
-
-.cite h2 {
-  margin: 0 0 8px;
-  font-size: 1.35rem;
-}
-
-.plate {
-  margin: 0 0 8px;
-  color: var(--gold);
-  font-family: var(--serif);
-  font-size: 1.35rem;
-  letter-spacing: 0.06em;
+.tale-card-title {
+  margin-top: 2px;
+  font-size: 0.98rem;
 }
 
 .tale-head {
@@ -495,8 +460,7 @@ a.brand:focus-visible,
   font-size: 0.95rem;
 }
 
-.cite-note strong,
-.cite strong {
+.cite-note strong {
   color: var(--ink);
   font-weight: 600;
 }
