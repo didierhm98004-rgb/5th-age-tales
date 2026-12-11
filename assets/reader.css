@@ -436,8 +436,8 @@ a.brand:focus-visible,
 
 .stage.is-full {
   overflow: auto;
-  max-height: calc(100vh - 18rem);
-  max-height: calc(100dvh - 18rem);
+  max-height: clamp(16rem, calc(100vh - 18rem), 100vh);
+  max-height: clamp(16rem, calc(100dvh - 18rem), 100dvh);
 }
 
 .stage.is-full img {
@@ -551,8 +551,8 @@ a.brand:focus-visible,
   }
 
   .stage.is-full {
-    max-height: calc(100vh - 11rem);
-    max-height: calc(100dvh - 11rem);
+    max-height: clamp(16rem, calc(100vh - 11rem), 100vh);
+    max-height: clamp(16rem, calc(100dvh - 11rem), 100dvh);
   }
 }
 
