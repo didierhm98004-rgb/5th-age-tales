@@ -11,6 +11,7 @@
  *     pages: [
  *       {
  *         subtitle: "Origin",
+ *         dates: "22–27 Ches 1489",          // optional, shown with the subtitle
  *         src: "../images/baelfyre_p1.jpg",  // relative to the character page
  *         frames: "1–8",                     // optional
  *         width: 2200,                       // optional, stabilizes layout
@@ -165,11 +166,12 @@
     var jump = el("div", { class: "jump", role: "group", "aria-label": "Page numbers" });
     var buttons = pages.map(function (page, index) {
       var number = index + 1;
+      var detail = pageDetail(page);
       var button = el("button", {
         type: "button",
         class: "page-num",
         text: String(number),
-        "aria-label": "Page " + number + (page.subtitle ? ", " + page.subtitle : "")
+        "aria-label": "Page " + number + (detail ? ", " + detail : "")
       });
       button.addEventListener("click", function () {
         go(number);
@@ -197,7 +199,7 @@
 
   var note = el("p", { class: "cite-note" });
   note.appendChild(document.createTextNode("Reference an edit as "));
-  var plate = el("strong", { text: "Page N · Frame N" });
+  var plate = el("strong", { text: "Frame N" });
   note.appendChild(plate);
   note.appendChild(document.createTextNode(". Frame numbers are the small numerals in the corner of each panel. Left and right arrow keys turn the page. In full size they pan the sheet first, then turn the page at the edge."));
 
@@ -258,9 +260,18 @@
     return true;
   }
 
+  function pageDetail(page) {
+    var parts = [];
+    if (!page) return "";
+    if (page.subtitle) parts.push(page.subtitle);
+    if (page.dates) parts.push(page.dates);
+    return parts.join(" · ");
+  }
+
   function altFor(page, number) {
     var parts = [tale.title || tale.name || "Comic", "page " + number];
     if (page.subtitle) parts.push(page.subtitle);
+    if (page.dates) parts.push(page.dates);
     if (page.frames) parts.push("frames " + page.frames);
     return parts.join(", ");
   }
@@ -328,12 +339,13 @@
     root.dataset.pages = String(total);
     root.dataset.subtitle = entry.subtitle || "";
 
-    subtitle.textContent = entry.subtitle || "";
-    captionPage.textContent = entry.subtitle
-      ? "Page " + number + " · " + entry.subtitle
+    var detail = pageDetail(entry);
+    subtitle.textContent = detail;
+    captionPage.textContent = detail
+      ? "Page " + number + " · " + detail
       : "Page " + number;
     captionFrames.textContent = entry.frames ? "Frames " + entry.frames : "";
-    document.title = (entry.subtitle ? entry.subtitle + " · " : "") +
+    document.title = (detail ? detail + " · " : "") +
       (tale.title || tale.name || "Tale") + " — 5th Age Tales";
 
     pagers.forEach(function (pager) {
@@ -347,7 +359,7 @@
     });
 
     live.textContent = "Page " + number + " of " + total +
-      (entry.subtitle ? ", " + entry.subtitle : "");
+      (detail ? ", " + detail : "");
 
     if (entry.src) showImage(entry, number);
     else {
