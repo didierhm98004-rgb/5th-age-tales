@@ -24,7 +24,7 @@ python3 -m http.server
 - `/baelfyre/` — The Tale of Baelfyre, opening on page 1. Share a page with `?page=2`
 - `/ember/` — The Tale of Ember, opening on page 1
 
-Cite a panel as `Page N · Frame N`. The frame number is the small numeral in the corner of each panel. **Full size** shows the page at full resolution so those numerals can be read.
+Cite a panel as `Frame N`. The frame number is the small numeral in the corner of each panel. **Full size** shows the page at full resolution so those numerals can be read.
 
 ## Add a page
 
@@ -35,9 +35,9 @@ Cite a panel as `Page N · Frame N`. The frame number is the small numeral in th
 {
   subtitle: "Chapter title",
   src: "../images/baelfyre_p4.jpg",
-  frames: "1–8",
+  frames: "24–31",
   width: 2200,
-  height: 4700
+  height: 4753
 }
 ```
 
