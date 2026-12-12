@@ -17,6 +17,19 @@
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
   --shadow: 0 22px 50px rgba(0, 0, 0, 0.38);
+  --class-barbarian: #C83E3B;
+  --class-bard: #C86DD7;
+  --class-cleric: #D8DEE9;
+  --class-druid: #58B368;
+  --class-fighter: #D9622B;
+  --class-monk: #4BC6B9;
+  --class-paladin: #F2D06B;
+  --class-ranger: #3E8E5A;
+  --class-rogue: #4F8DF7;
+  --class-sorcerer: #E05263;
+  --class-warlock: #8A5CF6;
+  --class-wizard: #E8B23A;
+  --class-artificer: #B87333;
 }
 
 *,
@@ -161,6 +174,23 @@ a.brand:focus-visible,
   font-size: clamp(2.6rem, 7vw, 4.4rem);
   letter-spacing: -0.03em;
   line-height: 0.95;
+}
+
+.intro h1 a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.12em;
+}
+
+.intro h1 a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.intro h1 a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
 }
 
 .lede {
@@ -462,7 +492,7 @@ body.home .lede {
 
 /* Eight to ten numbers do not fit one row on a phone. Two rows of four
    keep the same buttons instead of leaving a single number alone.
-   Eleven through seventy-seven, at the counts that need a fixed wrap, use the balanced rows below. */
+   Eleven through eighty, at the counts that need a fixed wrap, use the balanced rows below. */
 @media (max-width: 425px) {
   .jump:has(.page-num:nth-child(8)):not(:has(.page-num:nth-child(11))) {
     width: calc(4 * 44px + 3 * 6px);
@@ -1661,6 +1691,90 @@ body.home .lede {
   }
 }
 
+/* Eighty 44px numbers need 3994px for one row, wider than the page.
+   Lock the group to nineteen across (19 + 19 + 19 + 19 + 4). Until
+   nineteen fit, use eighteen, then seventeen, then sixteen (five rows
+   of 16). Until sixteen fit, use thirteen, then twelve (six rows of
+   12, then 8). A phone cannot hold twelve, so it uses eight, then
+   seven (eleven rows of 7, then 3). A narrow phone uses five (sixteen
+   rows), then four (twenty rows). Below that, three across ends with two. */
+@container pager (max-width: 4001px) {
+  .jump:has(.page-num:nth-child(80)):not(:has(.page-num:nth-child(81))) {
+    width: calc(19 * 44px + 18 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 951px) {
+  .jump:has(.page-num:nth-child(80)):not(:has(.page-num:nth-child(81))) {
+    width: calc(18 * 44px + 17 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 901px) {
+  .jump:has(.page-num:nth-child(80)):not(:has(.page-num:nth-child(81))) {
+    width: calc(17 * 44px + 16 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 851px) {
+  .jump:has(.page-num:nth-child(80)):not(:has(.page-num:nth-child(81))) {
+    width: calc(16 * 44px + 15 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 801px) {
+  .jump:has(.page-num:nth-child(80)):not(:has(.page-num:nth-child(81))) {
+    width: calc(13 * 44px + 12 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 651px) {
+  .jump:has(.page-num:nth-child(80)):not(:has(.page-num:nth-child(81))) {
+    width: calc(12 * 44px + 11 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 601px) {
+  .jump:has(.page-num:nth-child(80)):not(:has(.page-num:nth-child(81))) {
+    width: calc(8 * 44px + 7 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 401px) {
+  .jump:has(.page-num:nth-child(80)):not(:has(.page-num:nth-child(81))) {
+    width: calc(7 * 44px + 6 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 351px) {
+  .jump:has(.page-num:nth-child(80)):not(:has(.page-num:nth-child(81))) {
+    width: calc(5 * 44px + 4 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 251px) {
+  .jump:has(.page-num:nth-child(80)):not(:has(.page-num:nth-child(81))) {
+    width: calc(4 * 44px + 3 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 201px) {
+  .jump:has(.page-num:nth-child(80)):not(:has(.page-num:nth-child(81))) {
+    width: calc(3 * 44px + 2 * 6px);
+    max-width: 100%;
+  }
+}
+
 .stage {
   margin: 0 0 14px;
   padding: 0;
@@ -1862,8 +1976,9 @@ body.home .lede {
      sixty-eight as nineteen, nineteen, nineteen, and eleven, and
      seventy-one as nineteen, nineteen, nineteen, and fourteen, and
      seventy-four as nineteen, nineteen, nineteen, and seventeen, and
-     seventy-seven as eighteen, eighteen, eighteen, eighteen, and five,
-     because one row of these counts is wider than the page. */
+     seventy-seven as eighteen, eighteen, eighteen, eighteen, and five, and
+     eighty as nineteen, nineteen, nineteen, nineteen, and four, because
+     one row of these counts is wider than the page. */
   .pager:has(.page-num:nth-child(8)) {
     grid-template-columns: auto 1fr auto auto;
     grid-template-areas:
@@ -1910,7 +2025,7 @@ body.climb-page {
 }
 
 .climb-plate {
-  background: #141210;
+  background: #15151B;
   border: 1px solid var(--line);
   border-top: 3px solid var(--gold);
   box-shadow: var(--shadow);
@@ -1924,7 +2039,7 @@ body.climb-page {
   display: none;
   margin: 0;
   padding: 10px 16px 0;
-  color: #c4b8a8;
+  color: #A39C8E;
   font-size: 0.86rem;
 }
 
@@ -1937,7 +2052,7 @@ body.climb-page {
   min-width: 0;
   max-width: 100%;
   scrollbar-width: thin;
-  scrollbar-color: #8d7044 #1c1916;
+  scrollbar-color: #8d7044 #1C1C25;
 }
 
 .climb-scroll:focus {
@@ -1954,7 +2069,7 @@ body.climb-page {
 }
 
 .climb-scroll::-webkit-scrollbar-track {
-  background: #1c1916;
+  background: #1C1C25;
 }
 
 .climb-scroll::-webkit-scrollbar-thumb {
@@ -1987,7 +2102,7 @@ body.climb-page {
 
 .climb-mark.is-hot .climb-ring {
   opacity: 0.9;
-  stroke: #f4efe6;
+  stroke: #E8E3D8;
 }
 
 .climb-mark.is-on .climb-ring {
@@ -2004,9 +2119,9 @@ body.climb-page {
 .climb-tip {
   margin: 0 16px 16px;
   padding: 12px 14px 14px;
-  background: #1c1916;
-  border: 1px solid #4a4036;
-  color: #f4efe6;
+  background: #1C1C25;
+  border: 1px solid #3A3A44;
+  color: #E8E3D8;
 }
 
 .climb-tip-level {
@@ -2031,7 +2146,7 @@ body.climb-page {
 
 .climb-tip dt {
   margin: 0 0 2px;
-  color: #c4b8a8;
+  color: #A39C8E;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -2047,8 +2162,8 @@ body.climb-page {
 .climb-tip-note {
   margin: 10px 0 0;
   padding-top: 10px;
-  border-top: 1px solid #4a4036;
-  color: #c4b8a8;
+  border-top: 1px solid #3A3A44;
+  color: #A39C8E;
   font-size: 0.92rem;
   line-height: 1.45;
 }
@@ -2060,7 +2175,7 @@ body.climb-page {
   margin: 0;
   padding: 4px 20px 16px;
   list-style: none;
-  color: #c4b8a8;
+  color: #C9C2B4;
   font-size: 13px;
 }
 
@@ -2077,15 +2192,17 @@ body.climb-page {
 
 .climb-key-rogue,
 .climb-key-wiz,
+.climb-key-ftr,
 .climb-key-fill {
   width: 16px;
   height: 12px;
   border-radius: 2px;
 }
 
-.climb-key-rogue { background: #4f8df7; opacity: 0.85; }
-.climb-key-wiz { background: #e8b23a; opacity: 0.9; }
-.climb-key-fill { background: #d9622b; opacity: 0.85; }
+.climb-key-rogue { background: var(--class-rogue); opacity: 0.85; }
+.climb-key-wiz { background: var(--class-wizard); opacity: 0.82; }
+.climb-key-ftr,
+.climb-key-fill { background: var(--class-fighter); opacity: 0.82; }
 
 .climb-key-mile,
 .climb-key-train {
@@ -2101,15 +2218,194 @@ body.climb-page {
   height: 9px;
   margin: 0 3px;
   box-sizing: border-box;
-  border: 1.6px dashed #f4efe6;
+  border: 1.6px dashed #E8E3D8;
   border-radius: 999px;
-  background: #141210;
+  background: #15151B;
 }
 
 .climb-key-next {
   width: 18px;
   height: 0;
-  border-top: 2px dashed #f4efe6;
+  border-top: 2px dashed #E8E3D8;
+}
+
+.climb-summary {
+  margin: 0 0 18px;
+  max-width: 46rem;
+  color: var(--muted);
+}
+
+.climb-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.climb-metric {
+  padding: 12px 14px;
+  background: #15151B;
+  border: 1px solid #3A3A44;
+}
+
+.climb-metric strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.climb-metric span {
+  display: block;
+  margin-top: 6px;
+  color: #A39C8E;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.climb-metric small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.climb-block h2 {
+  margin: 8px 0 12px;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+
+.climb-callout {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  background: #1C1C25;
+  border-left: 3px solid var(--class-wizard);
+  color: var(--ink);
+}
+
+.climb-callout strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.climb-table-wrap {
+  overflow-x: auto;
+}
+
+.climb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.climb-table th,
+.climb-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #3A3A44;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.climb-table th {
+  color: #A39C8E;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.climb-table a {
+  color: var(--gold);
+}
+
+.climb-footnote {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.climb-tip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 10px;
+}
+
+.climb-tip-head .climb-tip-level {
+  margin: 0;
+}
+
+.climb-tip-split {
+  margin: 4px 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.climb-tip-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.climb-tip-nav button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #3A3A44;
+  background: transparent;
+  color: #E8E3D8;
+  font: inherit;
+  cursor: pointer;
+}
+
+.climb-tip-nav button:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.climb-tip-nav button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.climb-tip-nav button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.climb-tip-mix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.climb-splitbar {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+}
+
+.climb-splitseg {
+  display: block;
+  height: 10px;
+  border-radius: 2px;
+  opacity: 0.9;
+}
+
+.climb-swatch {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.25em;
+  vertical-align: -0.05em;
 }
 
 @container climb (max-width: 1040px) {
