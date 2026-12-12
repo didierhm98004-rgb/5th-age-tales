@@ -359,6 +359,15 @@ body.home .lede {
   margin: 0 0 14px;
 }
 
+/* The top bar keeps Previous, Next, the page count, and zoom.
+   Numbered page buttons live on the bottom bar only. */
+.pager-top {
+  grid-template-areas:
+    "prev next"
+    "count count"
+    "zoom zoom";
+}
+
 .pager .prev { grid-area: prev; }
 .pager .next { grid-area: next; }
 .pager .count { grid-area: count; }
@@ -1707,6 +1716,11 @@ body.home .lede {
   .pager .zoom {
     justify-self: end;
     flex-wrap: nowrap;
+  }
+
+  .pager-top {
+    grid-template-columns: auto 1fr auto auto;
+    grid-template-areas: "prev count next zoom";
   }
 
   .stage.is-full {
