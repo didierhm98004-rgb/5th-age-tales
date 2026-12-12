@@ -345,6 +345,8 @@ body.home .lede {
 
 .pager {
   scroll-margin-top: 12px;
+  container-type: inline-size;
+  container-name: pager;
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-areas:
@@ -442,15 +444,36 @@ body.home .lede {
   margin-left: -1px;
 }
 
-.page-num {
+.pager .page-num {
+  flex: 0 0 44px;
+  width: 44px;
   min-width: 44px;
   padding: 0;
 }
 
-/* Eight numbers do not fit one row on a phone. Two rows of four
-   keep the same buttons instead of leaving a single number alone. */
+/* Eight to ten numbers do not fit one row on a phone. Two rows of four
+   keep the same buttons instead of leaving a single number alone.
+   Eleven numbers use the balanced rows below. */
 @media (max-width: 425px) {
-  .jump:has(.page-num:nth-child(8)) {
+  .jump:has(.page-num:nth-child(8)):not(:has(.page-num:nth-child(11))) {
+    width: calc(4 * 44px + 3 * 6px);
+    max-width: 100%;
+  }
+}
+
+/* Eleven 44px numbers need 544px for one row. Until the pager is that
+   wide, lock the group to six across (6 + 5). A narrow phone cannot
+   hold six, so it uses four across (4 + 4 + 3) and the last row is
+   never a single button. */
+@container pager (max-width: 551px) {
+  .jump:has(.page-num:nth-child(11)):not(:has(.page-num:nth-child(12))) {
+    width: calc(6 * 44px + 5 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 309px) {
+  .jump:has(.page-num:nth-child(11)):not(:has(.page-num:nth-child(12))) {
     width: calc(4 * 44px + 3 * 6px);
     max-width: 100%;
   }
@@ -639,8 +662,8 @@ body.home .lede {
     justify-self: center;
   }
 
-  /* The center column is too narrow for eight 44px numbers, so they
-     take their own row and stay one line. Fewer pages keep the single row. */
+  /* The center column is too narrow for eight or more 44px numbers, so
+     they take their own row and stay one line. Fewer pages keep the single row. */
   .pager:has(.page-num:nth-child(8)) {
     grid-template-columns: auto 1fr auto auto;
     grid-template-areas:
