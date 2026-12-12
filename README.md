@@ -23,6 +23,8 @@ python3 -m http.server
 - `/` — landing page. Each character is a compact card: the portrait opens that tale on page 1, and the mini graph opens the level climb
 - `/baelfyre/` — The Tale of Baelfyre, opening on page 1. Share a page with `?page=2`
 - `/baelfyre/climb/` — Baelfyre's level climb, with milestone date, class, XP, and note
+- `/baelfyre_newpass/` — The Tale of Baelfyre_newpass, opening on page 1. Share a page with `?page=2`
+- `/baelfyre_newpass/climb/` — Baelfyre_newpass's level climb, with milestone date, class, XP, and note
 - `/ember/` — The Tale of Ember, opening on page 1
 - `/ember/climb/` — Ember's level climb, with milestone date, campaign, XP, and note
 
