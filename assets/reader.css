@@ -453,7 +453,7 @@ body.home .lede {
 
 /* Eight to ten numbers do not fit one row on a phone. Two rows of four
    keep the same buttons instead of leaving a single number alone.
-   Eleven, fourteen, and seventeen numbers use the balanced rows below. */
+   Eleven, fourteen, seventeen, and twenty numbers use the balanced rows below. */
 @media (max-width: 425px) {
   .jump:has(.page-num:nth-child(8)):not(:has(.page-num:nth-child(11))) {
     width: calc(4 * 44px + 3 * 6px);
@@ -534,6 +534,38 @@ body.home .lede {
 @container pager (max-width: 251px) {
   .jump:has(.page-num:nth-child(17)):not(:has(.page-num:nth-child(18))) {
     width: calc(3 * 44px + 2 * 6px);
+    max-width: 100%;
+  }
+}
+
+/* Twenty 44px numbers need 994px for one row, wider than the page.
+   Lock the group to ten across (10 + 10). A phone cannot hold ten, so
+   it uses five across (5 + 5 + 5 + 5). A narrow screen uses four across
+   (five rows of 4). Below that, two across keeps every row even. */
+@container pager (max-width: 1001px) {
+  .jump:has(.page-num:nth-child(20)):not(:has(.page-num:nth-child(21))) {
+    width: calc(10 * 44px + 9 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 501px) {
+  .jump:has(.page-num:nth-child(20)):not(:has(.page-num:nth-child(21))) {
+    width: calc(5 * 44px + 4 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 251px) {
+  .jump:has(.page-num:nth-child(20)):not(:has(.page-num:nth-child(21))) {
+    width: calc(4 * 44px + 3 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 201px) {
+  .jump:has(.page-num:nth-child(20)):not(:has(.page-num:nth-child(21))) {
+    width: calc(2 * 44px + 1 * 6px);
     max-width: 100%;
   }
 }
@@ -723,7 +755,8 @@ body.home .lede {
 
   /* The center column is too narrow for eight or more 44px numbers, so
      they take their own row. Counts that fit stay one line. Seventeen
-     wraps as nine and eight until the pager is wide enough for one row. */
+     wraps as nine and eight until the pager is wide enough for one row.
+     Twenty wraps as ten and ten, because one row is wider than the page. */
   .pager:has(.page-num:nth-child(8)) {
     grid-template-columns: auto 1fr auto auto;
     grid-template-areas:
