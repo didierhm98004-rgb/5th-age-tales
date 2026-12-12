@@ -15,7 +15,7 @@
  *         src: "../images/baelfyre_p1.jpg",  // relative to the character page
  *         frames: "1–8",                     // optional
  *         width: 2200,                       // optional, stabilizes layout
- *         height: 4723
+ *         height: 4933
  *       }
  *     ]
  *   };
@@ -159,26 +159,30 @@
     return button;
   }
 
-  function makePager(navLabel) {
+  function makePager(navLabel, withNumbers) {
     var prev = makeButton("prev", "← Previous", "Previous page");
     var next = makeButton("next", "Next →", "Next page");
     var count = el("p", { class: "count" });
-    var jump = el("div", { class: "jump", role: "group", "aria-label": "Page numbers" });
-    var buttons = pages.map(function (page, index) {
-      var number = index + 1;
-      var detail = pageDetail(page);
-      var button = el("button", {
-        type: "button",
-        class: "page-num",
-        text: String(number),
-        "aria-label": "Page " + number + (detail ? ", " + detail : "")
+    var buttons = [];
+    var jump = null;
+    if (withNumbers) {
+      jump = el("div", { class: "jump", role: "group", "aria-label": "Page numbers" });
+      buttons = pages.map(function (page, index) {
+        var number = index + 1;
+        var detail = pageDetail(page);
+        var button = el("button", {
+          type: "button",
+          class: "page-num",
+          text: String(number),
+          "aria-label": "Page " + number + (detail ? ", " + detail : "")
+        });
+        button.addEventListener("click", function () {
+          go(number);
+        });
+        jump.appendChild(button);
+        return button;
       });
-      button.addEventListener("click", function () {
-        go(number);
-      });
-      jump.appendChild(button);
-      return button;
-    });
+    }
     var fit = el("button", { type: "button", class: "zoom-fit", text: "Fit width", "aria-pressed": "true" });
     var full = el("button", { type: "button", class: "zoom-full", text: "Full size", "aria-pressed": "false" });
     var zoom = el("div", { class: "zoom", role: "group", "aria-label": "Image size" });
@@ -188,13 +192,17 @@
     prev.addEventListener("click", function () { go(current - 1); });
     next.addEventListener("click", function () { go(current + 1); });
 
-    var nav = el("nav", { class: "pager", "aria-label": navLabel });
-    append(nav, prev, count, jump, next, zoom);
+    var nav = el("nav", {
+      class: withNumbers ? "pager" : "pager pager-top",
+      "aria-label": navLabel
+    });
+    append(nav, prev, count, next, zoom);
+    if (jump) nav.insertBefore(jump, next);
     return { nav: nav, prev: prev, next: next, count: count, buttons: buttons, fit: fit, full: full };
   }
 
-  var topPager = makePager("Page controls");
-  var bottomPager = makePager("Page controls, below the comic");
+  var topPager = makePager("Page controls", false);
+  var bottomPager = makePager("Page controls, below the comic", true);
   pagers.push(topPager, bottomPager);
 
   var note = el("p", { class: "cite-note" });
