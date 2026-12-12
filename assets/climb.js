@@ -3,6 +3,7 @@
  *
  * Each graph carries its milestones in a script.climb-data JSON block.
  * A card shows the fields that exist in that page's markup.
+ * When a milestone has inGameDate, it is shown beside the real-time date.
  */
 (function () {
   "use strict";
@@ -14,6 +15,13 @@
     var number = Number(value);
     if (!Number.isFinite(number)) return "\u2013";
     return number.toLocaleString("en-US");
+  }
+
+  function formatWhen(entry) {
+    var real = entry.date || "";
+    var game = entry.inGameDate;
+    if (typeof game !== "string" || !game.trim()) return real;
+    return real + " \u00b7 " + game.trim();
   }
 
   function paintBar(bar, classes, width) {
@@ -82,7 +90,7 @@
     if (split) split.textContent = entry.classSplit || "";
     if (bar) paintBar(bar, entry.classes, 200);
     if (mix) paintMix(mix, entry.classes);
-    if (date) date.textContent = entry.date;
+    if (date) date.textContent = formatWhen(entry);
     if (roleLabel) roleLabel.textContent = entry.roleLabel;
     if (role) role.textContent = entry.role;
     if (xp) xp.textContent = formatXp(entry.xp);
