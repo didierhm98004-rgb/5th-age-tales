@@ -260,6 +260,7 @@ a.brand:focus-visible,
 }
 
 .pager {
+  scroll-margin-top: 12px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-areas:
@@ -527,6 +528,232 @@ a.brand:focus-visible,
 
   .tale-card:hover .tale-card-art img {
     transform: none;
+  }
+}
+
+/* Level climb, placed in the character intro above the comic reader. */
+.level-climb {
+  --climb: min(1180px, calc(100vw - var(--gutter) * 2));
+  width: var(--climb);
+  margin-top: 8px;
+  margin-bottom: 22px;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.climb-heading {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.climb-plate {
+  background: #141210;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  box-shadow: var(--shadow);
+  container-type: inline-size;
+  container-name: climb;
+}
+
+.climb-scroll-hint {
+  display: none;
+  margin: 0;
+  padding: 10px 16px 0;
+  color: #c4b8a8;
+  font-size: 0.86rem;
+}
+
+.climb-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+.climb-scroll svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 610;
+  font-family: var(--sans);
+  user-select: none;
+}
+
+.climb-mark {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.climb-mark text,
+.climb-ring {
+  pointer-events: none;
+}
+
+.climb-mark:focus {
+  outline: none;
+}
+
+.climb-mark.is-hot .climb-ring {
+  opacity: 0.9;
+  stroke: #f4efe6;
+}
+
+.climb-mark.is-on .climb-ring {
+  opacity: 0.9;
+  stroke: #f09ad4;
+}
+
+.climb-mark:focus-visible .climb-ring {
+  opacity: 1;
+  stroke: var(--gold);
+  stroke-width: 1.8;
+}
+
+.climb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 4px 20px 16px;
+  list-style: none;
+  color: #c4b8a8;
+  font-size: 13px;
+}
+
+.climb-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.climb-key {
+  display: inline-block;
+  flex: none;
+}
+
+.climb-key-rogue,
+.climb-key-wiz,
+.climb-key-fill {
+  width: 16px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.climb-key-rogue { background: #4f8df7; opacity: 0.85; }
+.climb-key-wiz { background: #e8b23a; opacity: 0.9; }
+.climb-key-fill { background: #d9622b; opacity: 0.85; }
+
+.climb-key-mile,
+.climb-key-train {
+  width: 10px;
+  height: 10px;
+  margin: 0 3px;
+  background: #f09ad4;
+  transform: rotate(45deg);
+}
+
+.climb-key-inf {
+  width: 9px;
+  height: 9px;
+  margin: 0 3px;
+  box-sizing: border-box;
+  border: 1.6px dashed #f4efe6;
+  border-radius: 999px;
+  background: #141210;
+}
+
+.climb-key-next {
+  width: 18px;
+  height: 0;
+  border-top: 2px dashed #f4efe6;
+}
+
+.climb-tip {
+  margin: 0 16px 16px;
+  padding: 12px 14px 14px;
+  background: #1c1916;
+  border: 1px solid #4a4036;
+  color: #f4efe6;
+}
+
+.climb-tip-level {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.climb-tip-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px 18px;
+  margin: 0;
+}
+
+.climb-tip-facts div {
+  min-width: 0;
+}
+
+.climb-tip dt {
+  margin: 0 0 2px;
+  color: #c4b8a8;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.climb-tip dd {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.climb-tip-note {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #4a4036;
+  color: #c4b8a8;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+@container climb (max-width: 1040px) {
+  .climb-scroll-hint {
+    display: block;
+  }
+
+  .climb-scroll svg {
+    width: 1080px;
+    max-width: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .climb-scroll-hint {
+    display: block;
+  }
+
+  .climb-scroll svg {
+    width: 1080px;
+    max-width: none;
+  }
+
+  .climb-legend {
+    padding: 4px 12px 14px;
+  }
+
+  .climb-tip {
+    margin: 0 10px 12px;
   }
 }
 

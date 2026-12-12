@@ -203,8 +203,10 @@
   note.appendChild(plate);
   note.appendChild(document.createTextNode(". Frame numbers are the small numerals in the corner of each panel. Left and right arrow keys turn the page. In full size they pan the sheet first, then turn the page at the edge."));
 
+  var climb = climbSection();
   var main = el("main", { class: "shell" });
   append(main, taleHead, topPager.nav, stage, bottomPager.nav, note);
+  if (climb) main.insertBefore(climb, topPager.nav);
 
   append(
     root,
@@ -239,10 +241,26 @@
     } catch (error) {
       stage.focus();
     }
-    taleHead.scrollIntoView({
+    (climb ? topPager.nav : taleHead).scrollIntoView({
       behavior: reduceMotion ? "auto" : "smooth",
       block: "start"
     });
+  }
+
+  function climbSection() {
+    var liveNode = document.getElementById("level-climb");
+    if (liveNode) return liveNode;
+    var template = document.getElementById("level-climb-template");
+    if (!template || !template.content) return null;
+    return template.content.querySelector("#level-climb");
+  }
+
+  function insideClimb(node) {
+    while (node && node !== document) {
+      if (node.classList && node.classList.contains("level-climb")) return true;
+      node = node.parentNode;
+    }
+    return false;
   }
 
   function panFullSize(direction) {
@@ -396,6 +414,7 @@
     var tag = target && target.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
     if (target && target.isContentEditable) return;
+    if (insideClimb(target)) return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     var direction = event.key === "ArrowLeft" ? -1 : 1;
     if (panFullSize(direction)) {
