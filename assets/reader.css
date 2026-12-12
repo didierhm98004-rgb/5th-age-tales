@@ -374,6 +374,15 @@ body.home {
   padding: 0;
 }
 
+/* Eight numbers do not fit one row on a phone. Two rows of four
+   keep the same buttons instead of leaving a single number alone. */
+@media (max-width: 425px) {
+  .jump:has(.page-num:nth-child(8)) {
+    width: calc(4 * 44px + 3 * 6px);
+    max-width: 100%;
+  }
+}
+
 .stage {
   margin: 0 0 14px;
   padding: 0;
@@ -536,6 +545,15 @@ body.home {
 
   .pager .jump {
     justify-self: center;
+  }
+
+  /* The center column is too narrow for eight 44px numbers, so they
+     take their own row and stay one line. Fewer pages keep the single row. */
+  .pager:has(.page-num:nth-child(8)) {
+    grid-template-columns: auto 1fr auto auto;
+    grid-template-areas:
+      "prev count next zoom"
+      "jump jump jump jump";
   }
 
   .pager .zoom {
