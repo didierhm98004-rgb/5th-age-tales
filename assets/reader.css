@@ -588,6 +588,15 @@ body.home {
   scrollbar-color: #8d7044 #1c1916;
 }
 
+.climb-scroll:focus {
+  outline: none;
+}
+
+.climb-scroll:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
 .climb-scroll::-webkit-scrollbar {
   height: 10px;
 }
