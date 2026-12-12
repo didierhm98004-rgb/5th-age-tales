@@ -453,7 +453,7 @@ body.home .lede {
 
 /* Eight to ten numbers do not fit one row on a phone. Two rows of four
    keep the same buttons instead of leaving a single number alone.
-   Eleven numbers use the balanced rows below. */
+   Eleven and fourteen numbers use the balanced rows below. */
 @media (max-width: 425px) {
   .jump:has(.page-num:nth-child(8)):not(:has(.page-num:nth-child(11))) {
     width: calc(4 * 44px + 3 * 6px);
@@ -474,6 +474,32 @@ body.home .lede {
 
 @container pager (max-width: 309px) {
   .jump:has(.page-num:nth-child(11)):not(:has(.page-num:nth-child(12))) {
+    width: calc(4 * 44px + 3 * 6px);
+    max-width: 100%;
+  }
+}
+
+/* Fourteen 44px numbers need 694px for one row. Until the pager is that
+   wide, lock the group to seven across (7 + 7). A narrow phone cannot
+   hold seven, so it uses five across (5 + 5 + 4). A still narrower
+   screen uses four across (4 + 4 + 4 + 2). The last row is never a
+   single button. */
+@container pager (max-width: 701px) {
+  .jump:has(.page-num:nth-child(14)):not(:has(.page-num:nth-child(15))) {
+    width: calc(7 * 44px + 6 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 351px) {
+  .jump:has(.page-num:nth-child(14)):not(:has(.page-num:nth-child(15))) {
+    width: calc(5 * 44px + 4 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 251px) {
+  .jump:has(.page-num:nth-child(14)):not(:has(.page-num:nth-child(15))) {
     width: calc(4 * 44px + 3 * 6px);
     max-width: 100%;
   }
