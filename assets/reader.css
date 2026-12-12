@@ -453,7 +453,7 @@ body.home .lede {
 
 /* Eight to ten numbers do not fit one row on a phone. Two rows of four
    keep the same buttons instead of leaving a single number alone.
-   Eleven through sixty-eight, at the counts that need a fixed wrap, use the balanced rows below. */
+   Eleven through seventy-one, at the counts that need a fixed wrap, use the balanced rows below. */
 @media (max-width: 425px) {
   .jump:has(.page-num:nth-child(8)):not(:has(.page-num:nth-child(11))) {
     width: calc(4 * 44px + 3 * 6px);
@@ -1424,6 +1424,78 @@ body.home .lede {
   }
 }
 
+/* Seventy-one 44px numbers need 3544px for one row, wider than the page.
+   Lock the group to nineteen across (19 + 19 + 19 + 14). Until nineteen
+   fit, use sixteen across (16 + 16 + 16 + 16 + 7). Until sixteen fit,
+   use twelve across (five rows of 12, then 11). Fourteen across would
+   leave a single button. A phone cannot hold twelve, so it uses six
+   across (eleven rows of 6, then 5). Seven across would leave a single
+   button. A narrow phone cannot hold six, so it uses four across
+   (seventeen rows of 4, then 3). Five across and two across would leave
+   a single button. Below that, three across ends with two. */
+@container pager (max-width: 3551px) {
+  .jump:has(.page-num:nth-child(71)):not(:has(.page-num:nth-child(72))) {
+    width: calc(19 * 44px + 18 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 951px) {
+  .jump:has(.page-num:nth-child(71)):not(:has(.page-num:nth-child(72))) {
+    width: calc(17 * 44px + 16 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 851px) {
+  .jump:has(.page-num:nth-child(71)):not(:has(.page-num:nth-child(72))) {
+    width: calc(16 * 44px + 15 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 801px) {
+  .jump:has(.page-num:nth-child(71)):not(:has(.page-num:nth-child(72))) {
+    width: calc(13 * 44px + 12 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 651px) {
+  .jump:has(.page-num:nth-child(71)):not(:has(.page-num:nth-child(72))) {
+    width: calc(12 * 44px + 11 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 601px) {
+  .jump:has(.page-num:nth-child(71)):not(:has(.page-num:nth-child(72))) {
+    width: calc(8 * 44px + 7 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 401px) {
+  .jump:has(.page-num:nth-child(71)):not(:has(.page-num:nth-child(72))) {
+    width: calc(6 * 44px + 5 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 301px) {
+  .jump:has(.page-num:nth-child(71)):not(:has(.page-num:nth-child(72))) {
+    width: calc(4 * 44px + 3 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 201px) {
+  .jump:has(.page-num:nth-child(71)):not(:has(.page-num:nth-child(72))) {
+    width: calc(3 * 44px + 2 * 6px);
+    max-width: 100%;
+  }
+}
+
 .stage {
   margin: 0 0 14px;
   padding: 0;
@@ -1622,7 +1694,8 @@ body.home .lede {
      fifty-nine as nineteen, nineteen, nineteen, and two, and
      sixty-two as nineteen, nineteen, nineteen, and five, and
      sixty-five as nineteen, nineteen, nineteen, and eight, and
-     sixty-eight as nineteen, nineteen, nineteen, and eleven, because
+     sixty-eight as nineteen, nineteen, nineteen, and eleven, and
+     seventy-one as nineteen, nineteen, nineteen, and fourteen, because
      one row of these counts is wider than the page. */
   .pager:has(.page-num:nth-child(8)) {
     grid-template-columns: auto 1fr auto auto;
