@@ -2,8 +2,7 @@
  * Hover and click details for a character level-climb graph.
  *
  * Each graph carries its milestones in a script.climb-data JSON block.
- * A card shows the fields that exist in that page's markup. Ember's card
- * has the class split and leaves out the note line.
+ * A card shows the fields that exist in that page's markup.
  */
 (function () {
   "use strict";
