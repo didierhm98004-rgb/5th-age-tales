@@ -453,7 +453,7 @@ body.home .lede {
 
 /* Eight to ten numbers do not fit one row on a phone. Two rows of four
    keep the same buttons instead of leaving a single number alone.
-   Eleven, fourteen, seventeen, twenty, and twenty-three numbers use the balanced rows below. */
+   Eleven, fourteen, seventeen, twenty, twenty-three, and twenty-six numbers use the balanced rows below. */
 @media (max-width: 425px) {
   .jump:has(.page-num:nth-child(8)):not(:has(.page-num:nth-child(11))) {
     width: calc(4 * 44px + 3 * 6px);
@@ -614,6 +614,47 @@ body.home .lede {
 @container pager (max-width: 201px) {
   .jump:has(.page-num:nth-child(23)):not(:has(.page-num:nth-child(24))) {
     width: calc(3 * 44px + 2 * 6px);
+    max-width: 100%;
+  }
+}
+
+/* Twenty-six 44px numbers need 1294px for one row, wider than the page.
+   Lock the group to thirteen across (13 + 13). Until thirteen fit, use
+   nine across (9 + 9 + 8). A phone cannot hold nine, so it uses seven
+   across (7 + 7 + 7 + 5). A narrow phone cannot hold seven, so it uses
+   four across (six rows of 4, then 2). Five across would leave a single
+   button. Below four, two across keeps every row even. */
+@container pager (max-width: 1301px) {
+  .jump:has(.page-num:nth-child(26)):not(:has(.page-num:nth-child(27))) {
+    width: calc(13 * 44px + 12 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 651px) {
+  .jump:has(.page-num:nth-child(26)):not(:has(.page-num:nth-child(27))) {
+    width: calc(9 * 44px + 8 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 451px) {
+  .jump:has(.page-num:nth-child(26)):not(:has(.page-num:nth-child(27))) {
+    width: calc(7 * 44px + 6 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 351px) {
+  .jump:has(.page-num:nth-child(26)):not(:has(.page-num:nth-child(27))) {
+    width: calc(4 * 44px + 3 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 201px) {
+  .jump:has(.page-num:nth-child(26)):not(:has(.page-num:nth-child(27))) {
+    width: calc(2 * 44px + 1 * 6px);
     max-width: 100%;
   }
 }
@@ -804,8 +845,9 @@ body.home .lede {
   /* The center column is too narrow for eight or more 44px numbers, so
      they take their own row. Counts that fit stay one line. Seventeen
      wraps as nine and eight until the pager is wide enough for one row.
-     Twenty wraps as ten and ten, and twenty-three as twelve and eleven,
-     because one row of either is wider than the page. */
+     Twenty wraps as ten and ten, twenty-three as twelve and eleven,
+     and twenty-six as thirteen and thirteen, because one row of these
+     counts is wider than the page. */
   .pager:has(.page-num:nth-child(8)) {
     grid-template-columns: auto 1fr auto auto;
     grid-template-areas:
