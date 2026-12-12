@@ -453,7 +453,7 @@ body.home .lede {
 
 /* Eight to ten numbers do not fit one row on a phone. Two rows of four
    keep the same buttons instead of leaving a single number alone.
-   Eleven through thirty-eight, at the counts that need a fixed wrap, use the balanced rows below. */
+   Eleven through forty-one, at the counts that need a fixed wrap, use the balanced rows below. */
 @media (max-width: 425px) {
   .jump:has(.page-num:nth-child(8)):not(:has(.page-num:nth-child(11))) {
     width: calc(4 * 44px + 3 * 6px);
@@ -837,6 +837,47 @@ body.home .lede {
   }
 }
 
+/* Forty-one 44px numbers need 2044px for one row, wider than the page.
+   Lock the group to fourteen across (14 + 14 + 13). Until fourteen fit,
+   use eleven across (11 + 11 + 11 + 8). A phone cannot hold eleven, so
+   it uses seven across (five rows of 7, then 6). A narrow phone cannot
+   hold seven. Five and four across would leave a single button, so the
+   group uses three across (thirteen rows of 3, then 2). */
+@container pager (max-width: 2051px) {
+  .jump:has(.page-num:nth-child(41)):not(:has(.page-num:nth-child(42))) {
+    width: calc(14 * 44px + 13 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 701px) {
+  .jump:has(.page-num:nth-child(41)):not(:has(.page-num:nth-child(42))) {
+    width: calc(11 * 44px + 10 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 551px) {
+  .jump:has(.page-num:nth-child(41)):not(:has(.page-num:nth-child(42))) {
+    width: calc(7 * 44px + 6 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 351px) {
+  .jump:has(.page-num:nth-child(41)):not(:has(.page-num:nth-child(42))) {
+    width: calc(6 * 44px + 5 * 6px);
+    max-width: 100%;
+  }
+}
+
+@container pager (max-width: 301px) {
+  .jump:has(.page-num:nth-child(41)):not(:has(.page-num:nth-child(42))) {
+    width: calc(3 * 44px + 2 * 6px);
+    max-width: 100%;
+  }
+}
+
 .stage {
   margin: 0 0 14px;
   padding: 0;
@@ -1026,8 +1067,9 @@ body.home .lede {
      Twenty wraps as ten and ten, twenty-three as twelve and eleven,
      twenty-six as thirteen and thirteen, twenty-nine as fifteen and
      fourteen, thirty-two as sixteen and sixteen, thirty-five as
-     eighteen and seventeen, and thirty-eight as nineteen and nineteen,
-     because one row of these counts is wider than the page. */
+     eighteen and seventeen, thirty-eight as nineteen and nineteen,
+     and forty-one as fourteen, fourteen, and thirteen, because one
+     row of these counts is wider than the page. */
   .pager:has(.page-num:nth-child(8)) {
     grid-template-columns: auto 1fr auto auto;
     grid-template-areas:
