@@ -20,9 +20,11 @@ python3 -m http.server
 
 ## Read
 
-- `/` — landing page, with cards for each tale
+- `/` — landing page. Each character is a compact card: the portrait opens that tale on page 1, and the mini graph opens the level climb
 - `/baelfyre/` — The Tale of Baelfyre, opening on page 1. Share a page with `?page=2`
+- `/baelfyre/climb/` — Baelfyre's level climb, with milestone date, class, XP, and note
 - `/ember/` — The Tale of Ember, opening on page 1
+- `/ember/climb/` — Ember's level climb, with milestone date, campaign, XP, and note
 
 Cite a panel as `Frame N`. The frame number is the small numeral in the corner of each panel. **Full size** shows the page at full resolution so those numerals can be read.
 
@@ -47,4 +49,4 @@ Cite a panel as `Frame N`. The frame number is the small numeral in the corner o
 
 1. Copy `ember/` to a new folder, for example `mira/`.
 2. Replace `window.TALE` in `mira/index.html`, and add the images under `images/`.
-3. Add a card on `index.html` that links to `./mira/`.
+3. Add a card on `index.html`. The portrait links to `./mira/`. If the character has a level climb, add `mira/climb/index.html` and link the mini graph to `./mira/climb/`.
