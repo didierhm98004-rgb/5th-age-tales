@@ -15,7 +15,7 @@
  *         src: "../images/baelfyre_p1.jpg",  // relative to the character page
  *         frames: "1–8",                     // optional
  *         width: 2200,                       // optional, stabilizes layout
- *         height: 4723
+ *         height: 4933
  *       }
  *     ]
  *   };
