@@ -169,10 +169,21 @@ a.brand:focus-visible,
   font-size: 1.02rem;
 }
 
-.tale-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
+body.home {
+  --measure: 1220px;
+}
+
+.tale-list {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.tale-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
 }
 
 .tale-card {
@@ -484,9 +495,26 @@ a.brand:focus-visible,
 }
 
 @media (min-width: 840px) {
-  .tale-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
+  body.home .tale-card {
+    flex-direction: row;
+    align-items: stretch;
+    width: min(100%, 680px);
+  }
+
+  body.home .tale-card-art {
+    flex: none;
+    width: 280px;
+  }
+
+  body.home .tale-card-body {
+    flex: 1;
+    justify-content: center;
+    padding: 24px 32px 28px;
+    gap: 6px;
+  }
+
+  body.home .tale-card-name {
+    font-size: clamp(2.4rem, 3vw, 3.1rem);
   }
 
   .pager {
@@ -531,25 +559,11 @@ a.brand:focus-visible,
   }
 }
 
-/* Level climb, placed in the character intro above the comic reader. */
+/* Level climbs sit under each portrait on the home page: graph, then legend. */
 .level-climb {
-  --climb: min(1180px, calc(100vw - var(--gutter) * 2));
-  width: var(--climb);
-  margin-top: 8px;
-  margin-bottom: 22px;
-  position: relative;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.climb-heading {
-  margin: 0 0 12px;
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: clamp(1.35rem, 2vw, 1.7rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
 }
 
 .climb-plate {
@@ -559,14 +573,8 @@ a.brand:focus-visible,
   box-shadow: var(--shadow);
   container-type: inline-size;
   container-name: climb;
-}
-
-.climb-scroll-hint {
-  display: none;
-  margin: 0;
-  padding: 10px 16px 0;
-  color: #c4b8a8;
-  font-size: 0.86rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .climb-scroll {
@@ -575,6 +583,22 @@ a.brand:focus-visible,
   overscroll-behavior-x: contain;
   touch-action: pan-x pan-y;
   -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: #8d7044 #1c1916;
+}
+
+.climb-scroll::-webkit-scrollbar {
+  height: 10px;
+}
+
+.climb-scroll::-webkit-scrollbar-track {
+  background: #1c1916;
+}
+
+.climb-scroll::-webkit-scrollbar-thumb {
+  background: #8d7044;
+  border-radius: 999px;
 }
 
 .climb-scroll svg {
@@ -586,34 +610,9 @@ a.brand:focus-visible,
   user-select: none;
 }
 
-.climb-mark {
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
 .climb-mark text,
 .climb-ring {
   pointer-events: none;
-}
-
-.climb-mark:focus {
-  outline: none;
-}
-
-.climb-mark.is-hot .climb-ring {
-  opacity: 0.9;
-  stroke: #f4efe6;
-}
-
-.climb-mark.is-on .climb-ring {
-  opacity: 0.9;
-  stroke: #f09ad4;
-}
-
-.climb-mark:focus-visible .climb-ring {
-  opacity: 1;
-  stroke: var(--gold);
-  stroke-width: 1.8;
 }
 
 .climb-legend {
@@ -675,63 +674,7 @@ a.brand:focus-visible,
   border-top: 2px dashed #f4efe6;
 }
 
-.climb-tip {
-  margin: 0 16px 16px;
-  padding: 12px 14px 14px;
-  background: #1c1916;
-  border: 1px solid #4a4036;
-  color: #f4efe6;
-}
-
-.climb-tip-level {
-  margin: 0 0 10px;
-  font-family: var(--serif);
-  font-size: 1.45rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-
-.climb-tip-facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 10px 18px;
-  margin: 0;
-}
-
-.climb-tip-facts div {
-  min-width: 0;
-}
-
-.climb-tip dt {
-  margin: 0 0 2px;
-  color: #c4b8a8;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.climb-tip dd {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.35;
-}
-
-.climb-tip-note {
-  margin: 10px 0 0;
-  padding-top: 10px;
-  border-top: 1px solid #4a4036;
-  color: #c4b8a8;
-  font-size: 0.92rem;
-  line-height: 1.45;
-}
-
 @container climb (max-width: 1040px) {
-  .climb-scroll-hint {
-    display: block;
-  }
-
   .climb-scroll svg {
     width: 1080px;
     max-width: none;
@@ -739,8 +682,8 @@ a.brand:focus-visible,
 }
 
 @media (max-width: 700px) {
-  .climb-scroll-hint {
-    display: block;
+  body.home .tale-card-art {
+    aspect-ratio: 5 / 4;
   }
 
   .climb-scroll svg {
@@ -749,11 +692,17 @@ a.brand:focus-visible,
   }
 
   .climb-legend {
-    padding: 4px 12px 14px;
+    display: grid;
+    gap: 8px;
+    padding: 8px 12px 14px;
   }
 
-  .climb-tip {
-    margin: 0 10px 12px;
+  .climb-legend li {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 8px;
+    max-width: 100%;
   }
 }
 
