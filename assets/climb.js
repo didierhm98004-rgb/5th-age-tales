@@ -145,12 +145,25 @@
       paint(root, marks, lookup, state);
     }
 
+    function scrollMarkIntoView(mark) {
+      var scroller = root.querySelector(".climb-scroll");
+      if (!scroller || !mark) return;
+      var markBox = mark.getBoundingClientRect();
+      var box = scroller.getBoundingClientRect();
+      var pad = 24;
+      if (markBox.left >= box.left + pad && markBox.right <= box.right - pad) return;
+      var delta = (markBox.left + markBox.width / 2) - (box.left + box.width / 2);
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scroller.scrollBy({ left: delta, behavior: reduce ? "auto" : "smooth" });
+    }
+
     function select(mark, reveal) {
       if (!lookup[mark.getAttribute("data-n")]) return;
       state.selected = mark;
       state.hovered = null;
       render();
       if (reveal) revealTip(tip);
+      return mark;
     }
 
     marks.forEach(function (mark, index) {
@@ -196,13 +209,13 @@
       if (prev) {
         prev.addEventListener("click", function () {
           var index = marks.indexOf(state.selected);
-          if (index > 0) select(marks[index - 1], true);
+          if (index > 0) scrollMarkIntoView(select(marks[index - 1], true));
         });
       }
       if (next) {
         next.addEventListener("click", function () {
           var index = marks.indexOf(state.selected);
-          if (index >= 0 && index < marks.length - 1) select(marks[index + 1], true);
+          if (index >= 0 && index < marks.length - 1) scrollMarkIntoView(select(marks[index + 1], true));
         });
       }
     }
