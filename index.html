@@ -20,21 +20,21 @@
       <h1>5th Age Tales</h1>
       <p class="lede">Painted story pages for the 5th Age characters</p>
     </div>
-    <div class="tale-list">
-      <section class="tale-block" aria-labelledby="baelfyre-tale">
-        <a class="tale-card" href="./baelfyre/">
+    <nav class="tale-list" aria-label="Tales">
+      <a class="tale-card" href="./baelfyre/" aria-labelledby="baelfyre-tale baelfyre-pages baelfyre-title">
+        <div class="tale-card-head">
           <span class="tale-card-art">
             <img src="./images/baelfyre_portrait.jpg" alt="" width="300" height="300">
           </span>
           <span class="tale-card-body">
             <h2 class="tale-card-name" id="baelfyre-tale">Baelfyre</h2>
-            <span class="tale-card-pages">4 pages</span>
-            <span class="tale-card-title">The Tale of Baelfyre</span>
+            <span class="tale-card-pages" id="baelfyre-pages">4 pages</span>
+            <span class="tale-card-title" id="baelfyre-title">The Tale of Baelfyre</span>
           </span>
-        </a>
+        </div>
         <figure class="level-climb">
           <div class="climb-plate">
-            <div class="climb-scroll" tabindex="0" aria-label="Baelfyre's level climb by real-world post date. Blue bands are Rogue levels and gold bands are Wizard levels. Arrow keys scroll the chart sideways.">
+            <div class="climb-scroll" aria-label="Baelfyre's level climb by real-world post date. Blue bands are Rogue levels and gold bands are Wizard levels.">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 610" role="img" aria-hidden="true" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">
                           <g aria-hidden="true">
                             <rect width="1280" height="610" fill="#141210"/>
@@ -238,21 +238,21 @@
                     </ul>
           </div>
         </figure>
-      </section>
-      <section class="tale-block" aria-labelledby="ember-tale">
-        <a class="tale-card" href="./ember/">
+      </a>
+      <a class="tale-card" href="./ember/" aria-labelledby="ember-tale ember-pages ember-title">
+        <div class="tale-card-head">
           <span class="tale-card-art">
             <img src="./images/ember_portrait.jpg" alt="" width="637" height="625">
           </span>
           <span class="tale-card-body">
             <h2 class="tale-card-name" id="ember-tale">Ember</h2>
-            <span class="tale-card-pages">1 page</span>
-            <span class="tale-card-title">The Tale of Ember</span>
+            <span class="tale-card-pages" id="ember-pages">1 page</span>
+            <span class="tale-card-title" id="ember-title">The Tale of Ember</span>
           </span>
-        </a>
+        </div>
         <figure class="level-climb">
           <div class="climb-plate">
-            <div class="climb-scroll" tabindex="0" aria-label="Ember's level climb by real-world post date, from level 7 to level 12. Arrow keys scroll the chart sideways.">
+            <div class="climb-scroll" aria-label="Ember's level climb by real-world post date, from level 7 to level 12.">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 610" role="img" aria-hidden="true" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">
                           <g aria-hidden="true">
                             <rect width="1280" height="610" fill="#141210"/>
@@ -364,40 +364,63 @@
                     </ul>
           </div>
         </figure>
-      </section>
-    </div>
+      </a>
+    </nav>
   </main>
   <script>
-    document.querySelectorAll(".climb-scroll").forEach(function (el) {
+    document.querySelectorAll(".tale-card").forEach(function (card) {
+      var el = card.querySelector(".climb-scroll");
+      if (!el) return;
+
+      var dragged = false;
+      var tracking = false;
+      var originX = 0;
+
       function overflows() {
         return el.scrollWidth - el.clientWidth > 2;
       }
-      function sync() {
-        if (overflows()) {
-          el.tabIndex = 0;
-          return;
-        }
-        if (document.activeElement === el) el.blur();
-        el.removeAttribute("tabindex");
+
+      el.addEventListener("pointerdown", function (event) {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        tracking = true;
+        dragged = false;
+        originX = event.clientX;
+      });
+
+      el.addEventListener("pointermove", function (event) {
+        if (!tracking) return;
+        if (Math.abs(event.clientX - originX) > 10) dragged = true;
+      });
+
+      function endTracking() {
+        tracking = false;
       }
-      el.addEventListener("keydown", function (event) {
+
+      el.addEventListener("pointerup", endTracking);
+      el.addEventListener("pointercancel", endTracking);
+
+      card.addEventListener("click", function (event) {
+        if (!dragged) return;
+        event.preventDefault();
+        dragged = false;
+      });
+
+      card.addEventListener("keydown", function (event) {
         if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "Home" && event.key !== "End") return;
         if (!overflows()) return;
         var max = el.scrollWidth - el.clientWidth;
         var step = Math.max(80, Math.round(el.clientWidth * 0.4));
-        if (event.key === "ArrowRight" || event.key === "ArrowDown" || event.key === "End") {
+        if (event.key === "ArrowRight" || event.key === "End") {
           if (event.key !== "End" && el.scrollLeft >= max - 2) return;
           el.scrollLeft = event.key === "End" ? max : Math.min(max, el.scrollLeft + step);
           event.preventDefault();
-        } else if (event.key === "ArrowLeft" || event.key === "ArrowUp" || event.key === "Home") {
+        } else if (event.key === "ArrowLeft" || event.key === "Home") {
           if (event.key !== "Home" && el.scrollLeft <= 2) return;
           el.scrollLeft = event.key === "Home" ? 0 : Math.max(0, el.scrollLeft - step);
           event.preventDefault();
         }
       });
-      sync();
-      if (window.ResizeObserver) new ResizeObserver(sync).observe(el);
-      else window.addEventListener("resize", sync);
     });
   </script>
 </body>
