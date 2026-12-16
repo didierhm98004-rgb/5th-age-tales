@@ -280,12 +280,6 @@ body.home .lede {
   line-height: 1.1;
 }
 
-.tale-card-pages {
-  margin-left: auto;
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-
 .tale-face-cue {
   flex: 1 0 100%;
   color: var(--gold);
