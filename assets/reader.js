@@ -22,7 +22,8 @@
  *
  * The open page is read from ?page=2, then from #2 or #page-2.
  * Page 1 is the default. Choosing a page writes ?page=N (page 1 omits it).
- * The bottom bar asks for a page number. Enter or Go opens that page of this tale.
+ * The bar under the comic holds Previous, Next, the page count, the page
+ * field, and the Fit width / Full size choice. Enter or Go opens that page.
  */
 (function () {
   "use strict";
@@ -123,7 +124,6 @@
   }
 
   var home = safeHref(tale.home || "../");
-  var pagers = [];
 
   var live = el("p", { class: "sr-only", "aria-live": "polite" });
   var topbarInner = el("div", { class: "topbar-inner" });
@@ -135,14 +135,6 @@
   );
   var topbar = el("header", { class: "topbar" });
   topbar.appendChild(topbarInner);
-
-  var subtitle = el("p", { class: "subtitle", id: "subtitle" });
-  var taleHead = el("header", { class: "tale-head" });
-  append(
-    taleHead,
-    el("h1", { text: tale.title || tale.name || "Tale" }),
-    subtitle
-  );
 
   var img = el("img", { id: "page-image", alt: "", decoding: "async" });
   var captionPage = el("span", { class: "cap-page" });
@@ -160,76 +152,72 @@
     return button;
   }
 
-  function makePager(navLabel, withJump) {
+  function makePager(navLabel) {
     var prev = makeButton("prev", "← Previous", "Previous page");
     var next = makeButton("next", "Next →", "Next page");
     var count = el("p", { class: "count" });
-    var jump = null;
-    var jumpInput = null;
-    if (withJump) {
-      jumpInput = el("input", {
-        class: "jump-input",
-        id: "page-jump",
-        type: "number",
-        name: "page",
-        inputmode: "numeric",
-        min: "1",
-        max: String(total),
-        step: "1",
-        required: true,
-        value: "1",
-        autocomplete: "off",
-        enterkeyhint: "go",
-        "aria-describedby": "page-jump-total"
-      });
-      var jumpTotal = el("span", { class: "jump-total", id: "page-jump-total" });
-      append(
-        jumpTotal,
-        el("span", { class: "sr-only", text: "of " }),
-        el("span", { "aria-hidden": "true", text: "/ " }),
-        document.createTextNode(String(total))
-      );
-      jump = el("form", {
-        class: "jump",
-        method: "get",
-        novalidate: true,
-        "aria-label": "Go to page"
-      });
-      append(
-        jump,
-        el("label", { class: "jump-label", for: "page-jump", text: "Page" }),
-        jumpInput,
-        jumpTotal,
-        el("button", { type: "submit", class: "jump-go", text: "Go", "aria-label": "Go to page" })
-      );
-      jumpInput.addEventListener("focus", function () {
-        jumpInput.select();
-      });
-      jumpInput.addEventListener("input", function () {
-        jumpInput.setCustomValidity("");
-      });
-      jump.addEventListener("submit", function (event) {
-        event.preventDefault();
-        var raw = jumpInput.value.trim();
-        var parsed = Number.parseInt(raw, 10);
-        var numeric = raw !== "" && /^\d+$/.test(raw) && Number.isFinite(parsed);
-        if (jumpInput.validity.badInput || !numeric) {
-          jumpInput.setCustomValidity(
-            !jumpInput.validity.badInput && raw === ""
-              ? "Enter a page number."
-              : "Enter a page from 1 to " + total + "."
-          );
-          jumpInput.reportValidity();
-          return;
-        }
-        var page = parsed;
-        if (page < 1) page = 1;
-        if (page > total) page = total;
-        jumpInput.setCustomValidity("");
-        jumpInput.value = String(page);
-        if (page !== current) go(page);
-      });
-    }
+    var jumpInput = el("input", {
+      class: "jump-input",
+      id: "page-jump",
+      type: "number",
+      name: "page",
+      inputmode: "numeric",
+      min: "1",
+      max: String(total),
+      step: "1",
+      required: true,
+      value: "1",
+      autocomplete: "off",
+      enterkeyhint: "go",
+      "aria-describedby": "page-jump-total"
+    });
+    var jumpTotal = el("span", { class: "jump-total", id: "page-jump-total" });
+    append(
+      jumpTotal,
+      el("span", { class: "sr-only", text: "of " }),
+      el("span", { "aria-hidden": "true", text: "/ " }),
+      document.createTextNode(String(total))
+    );
+    var jump = el("form", {
+      class: "jump",
+      method: "get",
+      novalidate: true,
+      "aria-label": "Go to page"
+    });
+    append(
+      jump,
+      el("label", { class: "jump-label", for: "page-jump", text: "Page" }),
+      jumpInput,
+      jumpTotal,
+      el("button", { type: "submit", class: "jump-go", text: "Go", "aria-label": "Go to page" })
+    );
+    jumpInput.addEventListener("focus", function () {
+      jumpInput.select();
+    });
+    jumpInput.addEventListener("input", function () {
+      jumpInput.setCustomValidity("");
+    });
+    jump.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var raw = jumpInput.value.trim();
+      var parsed = Number.parseInt(raw, 10);
+      var numeric = raw !== "" && /^\d+$/.test(raw) && Number.isFinite(parsed);
+      if (jumpInput.validity.badInput || !numeric) {
+        jumpInput.setCustomValidity(
+          !jumpInput.validity.badInput && raw === ""
+            ? "Enter a page number."
+            : "Enter a page from 1 to " + total + "."
+        );
+        jumpInput.reportValidity();
+        return;
+      }
+      var page = parsed;
+      if (page < 1) page = 1;
+      if (page > total) page = total;
+      jumpInput.setCustomValidity("");
+      jumpInput.value = String(page);
+      if (page !== current) go(page);
+    });
     var fit = el("button", { type: "button", class: "zoom-fit", text: "Fit width", "aria-pressed": "true" });
     var full = el("button", { type: "button", class: "zoom-full", text: "Full size", "aria-pressed": "false" });
     var zoom = el("div", { class: "zoom", role: "group", "aria-label": "Image size" });
@@ -240,17 +228,15 @@
     next.addEventListener("click", function () { go(current + 1); });
 
     var nav = el("nav", {
-      class: withJump ? "pager" : "pager pager-top",
+      class: "pager",
       "aria-label": navLabel
     });
     append(nav, prev, count, next, zoom);
-    if (jump) nav.insertBefore(jump, next);
+    nav.insertBefore(jump, next);
     return { nav: nav, prev: prev, next: next, count: count, jumpInput: jumpInput, fit: fit, full: full };
   }
 
-  var topPager = makePager("Page controls", false);
-  var bottomPager = makePager("Page controls, below the comic", true);
-  pagers.push(topPager, bottomPager);
+  var pager = makePager("Page controls");
 
   var note = el("p", { class: "cite-note" });
   note.appendChild(document.createTextNode("Reference an edit as "));
@@ -258,8 +244,8 @@
   note.appendChild(plate);
   note.appendChild(document.createTextNode(". Frame numbers are the small numerals in the corner of each panel. Left and right arrow keys turn the page. In full size they pan the sheet first, then turn the page at the edge."));
 
-  var main = el("main", { class: "shell" });
-  append(main, taleHead, topPager.nav, stage, bottomPager.nav, note);
+  var main = el("main", { class: "shell reader-shell" });
+  append(main, stage, pager.nav, note);
 
   append(
     root,
@@ -275,10 +261,8 @@
     stage.classList.toggle("is-fit", !full);
     zoomHint.hidden = !full;
     if (full) stage.scrollTo(0, 0);
-    pagers.forEach(function (pager) {
-      pager.fit.setAttribute("aria-pressed", full ? "false" : "true");
-      pager.full.setAttribute("aria-pressed", full ? "true" : "false");
-    });
+    pager.fit.setAttribute("aria-pressed", full ? "false" : "true");
+    pager.full.setAttribute("aria-pressed", full ? "true" : "false");
     try {
       window.sessionStorage.setItem(ZOOM_KEY, full ? "full" : "fit");
     } catch (error) {
@@ -294,7 +278,7 @@
     } catch (error) {
       stage.focus();
     }
-    taleHead.scrollIntoView({
+    stage.scrollIntoView({
       behavior: reduceMotion ? "auto" : "smooth",
       block: "start"
     });
@@ -395,7 +379,6 @@
     root.dataset.subtitle = entry.subtitle || "";
 
     var detail = pageDetail(entry);
-    subtitle.textContent = detail;
     captionPage.textContent = detail
       ? "Page " + number + " · " + detail
       : "Page " + number;
@@ -403,15 +386,11 @@
     document.title = (detail ? detail + " · " : "") +
       (tale.title || tale.name || "Tale") + " — 5th Age Tales";
 
-    pagers.forEach(function (pager) {
-      pager.prev.disabled = number === 1;
-      pager.next.disabled = number === total;
-      setCount(pager.count, number);
-      if (pager.jumpInput) {
-        pager.jumpInput.setCustomValidity("");
-        pager.jumpInput.value = String(number);
-      }
-    });
+    pager.prev.disabled = number === 1;
+    pager.next.disabled = number === total;
+    setCount(pager.count, number);
+    pager.jumpInput.setCustomValidity("");
+    pager.jumpInput.value = String(number);
 
     live.textContent = "Page " + number + " of " + total +
       (detail ? ", " + detail : "");
