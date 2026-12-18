@@ -162,7 +162,6 @@ a.brand:focus-visible,
 }
 
 .intro h1,
-.tale-head h1,
 .climb-page-head h1,
 .tale-card-name {
   font-family: var(--serif);
@@ -345,17 +344,8 @@ body.home .lede {
   color: var(--gold);
 }
 
-.tale-head {
-  padding-top: 28px;
-  margin-bottom: 16px;
-  scroll-margin-top: 12px;
-}
-
-.tale-head h1 {
-  margin: 0;
-  font-size: clamp(1.7rem, 3vw, 2.25rem);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+.reader-shell {
+  padding-top: 18px;
 }
 
 .subtitle {
@@ -381,15 +371,6 @@ body.home .lede {
   gap: 10px;
   align-items: center;
   margin: 0 0 14px;
-}
-
-/* The top bar keeps Previous, Next, the page count, and zoom.
-   The bottom bar adds a page field where the page buttons used to be. */
-.pager-top {
-  grid-template-areas:
-    "prev next"
-    "count count"
-    "zoom zoom";
 }
 
 .pager .prev { grid-area: prev; }
@@ -573,8 +554,8 @@ body.home .lede {
 
 .stage.is-full {
   overflow: auto;
-  max-height: clamp(16rem, calc(100vh - 18rem), 100vh);
-  max-height: clamp(16rem, calc(100dvh - 18rem), 100dvh);
+  max-height: clamp(16rem, calc(100vh - 14rem), 100vh);
+  max-height: clamp(16rem, calc(100dvh - 14rem), 100dvh);
 }
 
 .stage.is-full img {
@@ -696,8 +677,10 @@ body.home .lede {
 
 @media (min-width: 840px) {
   .pager {
-    grid-template-columns: auto auto minmax(0, 1fr) auto auto;
-    grid-template-areas: "prev count jump next zoom";
+    grid-template-columns: auto 1fr auto auto;
+    grid-template-areas:
+      "prev count next zoom"
+      "jump jump jump jump";
     gap: 12px;
   }
 
@@ -717,28 +700,14 @@ body.home .lede {
     justify-self: center;
   }
 
-  /* The page field sits on its own row, where the page buttons were,
-     so Previous, the count, Next, and zoom stay on one line. */
-  .pager:not(.pager-top) {
-    grid-template-columns: auto 1fr auto auto;
-    grid-template-areas:
-      "prev count next zoom"
-      "jump jump jump jump";
-  }
-
   .pager .zoom {
     justify-self: end;
     flex-wrap: nowrap;
   }
 
-  .pager-top {
-    grid-template-columns: auto 1fr auto auto;
-    grid-template-areas: "prev count next zoom";
-  }
-
   .stage.is-full {
-    max-height: clamp(16rem, calc(100vh - 11rem), 100vh);
-    max-height: clamp(16rem, calc(100dvh - 11rem), 100dvh);
+    max-height: clamp(16rem, calc(100vh - 8rem), 100vh);
+    max-height: clamp(16rem, calc(100dvh - 8rem), 100dvh);
   }
 }
 
