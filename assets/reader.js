@@ -22,6 +22,7 @@
  *
  * The open page is read from ?page=2, then from #2 or #page-2.
  * Page 1 is the default. Choosing a page writes ?page=N (page 1 omits it).
+ * The bottom bar asks for a page number. Enter or Go opens that page of this tale.
  */
 (function () {
   "use strict";
@@ -159,28 +160,74 @@
     return button;
   }
 
-  function makePager(navLabel, withNumbers) {
+  function makePager(navLabel, withJump) {
     var prev = makeButton("prev", "← Previous", "Previous page");
     var next = makeButton("next", "Next →", "Next page");
     var count = el("p", { class: "count" });
-    var buttons = [];
     var jump = null;
-    if (withNumbers) {
-      jump = el("div", { class: "jump", role: "group", "aria-label": "Page numbers" });
-      buttons = pages.map(function (page, index) {
-        var number = index + 1;
-        var detail = pageDetail(page);
-        var button = el("button", {
-          type: "button",
-          class: "page-num",
-          text: String(number),
-          "aria-label": "Page " + number + (detail ? ", " + detail : "")
-        });
-        button.addEventListener("click", function () {
-          go(number);
-        });
-        jump.appendChild(button);
-        return button;
+    var jumpInput = null;
+    if (withJump) {
+      jumpInput = el("input", {
+        class: "jump-input",
+        id: "page-jump",
+        type: "number",
+        name: "page",
+        inputmode: "numeric",
+        min: "1",
+        max: String(total),
+        step: "1",
+        required: true,
+        value: "1",
+        autocomplete: "off",
+        enterkeyhint: "go",
+        "aria-describedby": "page-jump-total"
+      });
+      var jumpTotal = el("span", { class: "jump-total", id: "page-jump-total" });
+      append(
+        jumpTotal,
+        el("span", { class: "sr-only", text: "of " }),
+        el("span", { "aria-hidden": "true", text: "/ " }),
+        document.createTextNode(String(total))
+      );
+      jump = el("form", {
+        class: "jump",
+        method: "get",
+        novalidate: true,
+        "aria-label": "Go to page"
+      });
+      append(
+        jump,
+        el("label", { class: "jump-label", for: "page-jump", text: "Page" }),
+        jumpInput,
+        jumpTotal,
+        el("button", { type: "submit", class: "jump-go", text: "Go", "aria-label": "Go to page" })
+      );
+      jumpInput.addEventListener("focus", function () {
+        jumpInput.select();
+      });
+      jumpInput.addEventListener("input", function () {
+        jumpInput.setCustomValidity("");
+      });
+      jump.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var raw = jumpInput.value.trim();
+        var parsed = Number.parseInt(raw, 10);
+        var numeric = raw !== "" && /^\d+$/.test(raw) && Number.isFinite(parsed);
+        if (jumpInput.validity.badInput || !numeric) {
+          jumpInput.setCustomValidity(
+            !jumpInput.validity.badInput && raw === ""
+              ? "Enter a page number."
+              : "Enter a page from 1 to " + total + "."
+          );
+          jumpInput.reportValidity();
+          return;
+        }
+        var page = parsed;
+        if (page < 1) page = 1;
+        if (page > total) page = total;
+        jumpInput.setCustomValidity("");
+        jumpInput.value = String(page);
+        if (page !== current) go(page);
       });
     }
     var fit = el("button", { type: "button", class: "zoom-fit", text: "Fit width", "aria-pressed": "true" });
@@ -193,12 +240,12 @@
     next.addEventListener("click", function () { go(current + 1); });
 
     var nav = el("nav", {
-      class: withNumbers ? "pager" : "pager pager-top",
+      class: withJump ? "pager" : "pager pager-top",
       "aria-label": navLabel
     });
     append(nav, prev, count, next, zoom);
     if (jump) nav.insertBefore(jump, next);
-    return { nav: nav, prev: prev, next: next, count: count, buttons: buttons, fit: fit, full: full };
+    return { nav: nav, prev: prev, next: next, count: count, jumpInput: jumpInput, fit: fit, full: full };
   }
 
   var topPager = makePager("Page controls", false);
@@ -360,10 +407,10 @@
       pager.prev.disabled = number === 1;
       pager.next.disabled = number === total;
       setCount(pager.count, number);
-      pager.buttons.forEach(function (button, index) {
-        if (index + 1 === number) button.setAttribute("aria-current", "page");
-        else button.removeAttribute("aria-current");
-      });
+      if (pager.jumpInput) {
+        pager.jumpInput.setCustomValidity("");
+        pager.jumpInput.value = String(number);
+      }
     });
 
     live.textContent = "Page " + number + " of " + total +
