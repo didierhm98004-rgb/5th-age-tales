@@ -43,7 +43,7 @@ Cite a panel as `Frame N`. The frame number is the small numeral in the corner o
 }
 ```
 
-`src` is relative to the character folder. Previous, Next, the page count, and the numbered buttons all come from this list.
+`src` is relative to the character folder. Previous, Next, the page count, and the page-number field all come from this list.
 
 ## Add a character
 
