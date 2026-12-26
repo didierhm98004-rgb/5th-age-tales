@@ -232,4 +232,26 @@
   }
 
   document.querySelectorAll(".level-climb").forEach(init);
+
+  function currentHash() {
+    try {
+      return decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    } catch (error) {
+      return window.location.hash.replace(/^#/, "");
+    }
+  }
+
+  function scrollToId(id) {
+    var target = document.getElementById(id);
+    if (!target) return;
+    target.scrollIntoView({ block: "start" });
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var hash = currentHash();
+  if (params.has("page") && document.getElementById("origin")) {
+    scrollToId("origin");
+  } else if (hash) {
+    scrollToId(hash);
+  }
 })();

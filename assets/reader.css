@@ -344,6 +344,12 @@ body.home .lede {
   color: var(--gold);
 }
 
+#origin,
+#level-climb,
+.origin-pending[id="origin"] {
+  scroll-margin-top: 16px;
+}
+
 .reader-shell {
   padding-top: 18px;
 }
