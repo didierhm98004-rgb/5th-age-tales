@@ -915,6 +915,37 @@ body.climb-page {
   line-height: 1.45;
 }
 
+.climb-tip-hp,
+.climb-tip-hp-earlier {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #3A3A44;
+}
+
+.climb-tip-hp-label {
+  margin: 0 0 6px;
+  color: #A39C8E;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.climb-tip-hp-list,
+.climb-tip-hp-earlier-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #E8E3D8;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.climb-tip-hp-list li + li,
+.climb-tip-hp-earlier-list li + li {
+  margin-top: 4px;
+}
+
 .climb-legend {
   display: flex;
   flex-wrap: wrap;

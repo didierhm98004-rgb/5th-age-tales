@@ -28,11 +28,8 @@
     <dl class="char-facts">
         <div><dt>Race</dt><dd>Half-Elf (Wereraven)</dd></div>
         <div><dt>Class</dt><dd>Bard 13 / Rogue 1</dd></div>
-        <div><dt>Alignment</dt><dd>NG</dd></div>
-        <div><dt>XP</dt><dd>158,196 (as of Nov 2026)</dd></div>
         <div><dt>Level</dt><dd>14 (recorded from level 6)</dd></div>
     </dl>
-    <p class="char-bio">Zilrean Songsmith is a half-elf bard and wereraven, frail and thin from nearly dying of starvation and hypothermia as a child. Born in 3 DW to the barmaid Gaaki of Wychway and a wandering elven bard, he hid under the statue of Tavanius during the dragon armies' raid in 9 DW and was rescued by the half-orc Joe Surly, who brought him to the Tesper's Children Foundation orphanage in Candlekeep. There he met Thaltis and they became best friends, Zilrean getting them into trouble and Thaltis getting them out. He keeps his father's silver hand drum and a lock of his mother's hair.</p>
     <section class="level-climb" id="level-climb" aria-labelledby="zilrean-climb-heading" aria-describedby="zilrean-climb-desc">
       <p class="sr-only" id="zilrean-climb-desc">Zilrean's character level as a stepped climb against real-world post date, stacked by class levels.</p>
       <div class="climb-plate">
@@ -155,6 +152,14 @@
               <dd class="climb-tip-xp"></dd>
             </div>
           </dl>
+          <div class="climb-tip-hp" hidden>
+            <p class="climb-tip-hp-label">HP roll</p>
+            <ul class="climb-tip-hp-list"></ul>
+          </div>
+          <div class="climb-tip-hp-earlier" hidden>
+            <p class="climb-tip-hp-label">Earlier HP rolls</p>
+            <ul class="climb-tip-hp-earlier-list"></ul>
+          </div>
           <p class="climb-tip-note" hidden></p>
         </div>
         <script type="application/json" class="climb-data">
@@ -172,6 +177,15 @@
         "name": "Bard",
         "levels": 6,
         "color": "#C86DD7"
+      }
+    ],
+    "earlierHpRolls": [
+      {
+        "level": 2,
+        "class": "bard",
+        "die": "1d8",
+        "roll": 5,
+        "date": "22 Apr 2021"
       }
     ]
   },
@@ -268,6 +282,16 @@
         "name": "Bard",
         "levels": 12,
         "color": "#C86DD7"
+      }
+    ],
+    "hpRolls": [
+      {
+        "level": 13,
+        "class": "bard",
+        "die": "1d8",
+        "roll": 8,
+        "gained": 8,
+        "date": "25 Sep 2025"
       }
     ]
   },

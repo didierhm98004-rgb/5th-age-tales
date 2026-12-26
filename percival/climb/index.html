@@ -28,11 +28,8 @@
     <dl class="char-facts">
         <div><dt>Race</dt><dd>Human</dd></div>
         <div><dt>Class</dt><dd>Wizard 3</dd></div>
-        <div><dt>Alignment</dt><dd>LN</dd></div>
-        <div><dt>XP</dt><dd>2,212 (as of 16 Dec 2026)</dd></div>
         <div><dt>Level</dt><dd>3 (recorded from level 1)</dd></div>
     </dl>
-    <p class="char-bio">Percival de'Galtrok is a human wizard, youngest son of a minor noble family of Vollendorf in the Bürach Empire, born in 727 BR. Sent at 21 to the Magister College of Erlefurt, he studied four years and trained a mastiff. At a graduation hunt he befriended a rustic young ranger named Ash, who had a mastiff of his own. After graduating with honor and swearing on the Magician's Codex, Percival hired Ash as scout for a year, and with their dogs traveled by the Academy's teleportation circle and private coach toward Dunfeld to reunite with his brother, Captain Gawain de'Galtrok.</p>
     <section class="level-climb" id="level-climb" aria-labelledby="percival-climb-heading" aria-describedby="percival-climb-desc">
       <p class="sr-only" id="percival-climb-desc">Percival's character level as a stepped climb against real-world post date, stacked by class levels.</p>
       <div class="climb-plate">
@@ -97,6 +94,14 @@
               <dd class="climb-tip-xp"></dd>
             </div>
           </dl>
+          <div class="climb-tip-hp" hidden>
+            <p class="climb-tip-hp-label">HP roll</p>
+            <ul class="climb-tip-hp-list"></ul>
+          </div>
+          <div class="climb-tip-hp-earlier" hidden>
+            <p class="climb-tip-hp-label">Earlier HP rolls</p>
+            <ul class="climb-tip-hp-earlier-list"></ul>
+          </div>
           <p class="climb-tip-note" hidden></p>
         </div>
         <script type="application/json" class="climb-data">
@@ -133,7 +138,16 @@
         "color": "#E8B23A"
       }
     ],
-    "xp": 523
+    "xp": 523,
+    "hpRolls": [
+      {
+        "level": 2,
+        "class": "wizard",
+        "die": "1d6",
+        "roll": 1,
+        "gained": 4
+      }
+    ]
   },
   {
     "n": 3,
@@ -150,7 +164,16 @@
         "color": "#E8B23A"
       }
     ],
-    "xp": 986
+    "xp": 986,
+    "hpRolls": [
+      {
+        "level": 3,
+        "class": "wizard",
+        "die": "1d6",
+        "roll": 3,
+        "gained": 4
+      }
+    ]
   }
 ]
         </script>

@@ -56,6 +56,42 @@
     });
   }
 
+  function formatHpRoll(roll) {
+    var className = roll.class ? " (" + roll.class + ")" : "";
+    var text = "Level " + roll.level + className + ": " + roll.die + " = " + roll.roll;
+    if (roll.gained != null && roll.gained !== "") {
+      text += ", HP gained " + roll.gained;
+    }
+    if (roll.date) text += ", " + roll.date;
+    return text;
+  }
+
+  function fillHpList(list, rolls) {
+    list.replaceChildren();
+    rolls.forEach(function (roll) {
+      var item = document.createElement("li");
+      item.textContent = formatHpRoll(roll);
+      list.appendChild(item);
+    });
+  }
+
+  function paintHpBlock(block, rolls) {
+    if (!block) return;
+    var list = block.querySelector("ul");
+    if (!list || !rolls || !rolls.length) {
+      block.hidden = true;
+      if (list) list.replaceChildren();
+      return;
+    }
+    fillHpList(list, rolls);
+    block.hidden = false;
+  }
+
+  function paintHpRolls(tip, entry) {
+    paintHpBlock(tip.querySelector(".climb-tip-hp"), entry.hpRolls);
+    paintHpBlock(tip.querySelector(".climb-tip-hp-earlier"), entry.earlierHpRolls);
+  }
+
   function paint(root, marks, lookup, state) {
     var tip = root.querySelector(".climb-tip");
     var current = state.hovered || state.selected;
@@ -105,6 +141,7 @@
         row.hidden = true;
       }
     }
+    paintHpRolls(tip, entry);
     if (note) {
       note.hidden = !entry.note;
       note.textContent = entry.note || "";
