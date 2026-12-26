@@ -26,3 +26,8 @@ body.home .tale-climb {
 body.home .tale-card-name {
   overflow-wrap: anywhere;
 }
+
+body.home .tale-face-art img {
+  object-fit: cover;
+  object-position: 50% 15%;
+}
