@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Tale of Audrie — 5th Age Tales</title>
-  <meta name="description" content="The Tale of Audrie. Origin comic pending.">
+  <meta name="description" content="The Tale of Audrie. Origin comic.">
   <meta name="theme-color" content="#0e0d0c">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/reader.css">
@@ -34,7 +34,7 @@
         <h1 id="audrie-heading">Audrie Corvus Kai</h1>
         <p class="subtitle">The Tale of Audrie · Level climb · 13 to 18</p>
       </div>
-      
+      <a class="read-comic" href="#origin">Read the origin comic →</a>
     </header>
     <dl class="char-facts">
         <div><dt>Race</dt><dd>Shadar-Kai</dd></div>
@@ -43,8 +43,7 @@
         <div><dt>XP</dt><dd>285,343 (as of 6 Dec 2026)</dd></div>
         <div><dt>Level</dt><dd>18 (recorded from level 13)</dd></div>
     </dl>
-    <p class="char-bio">Audrie Corvus Kai is a shadar-kai rune knight. Her Game Info thread holds a single message and no backstory. At character creation the DM noted that, with her navigator proficiency, she would probably have grown up around boats in Gloomwrought.</p>
-      <p class="origin-pending">Origin comic pending a backstory: Audrie&#x27;s Game Info thread has no backstory.</p>
+    <p class="char-bio">Audrie Corvus Kai is a shadar-kai rune knight and Forlorn, born in the Shadowfell city of Gloomwrought, where she grew up around the harbor and forged her own masterwork warhammer as a smith&#x27;s apprentice. Driven out by apocalyptic visions, she co-founded the Midnight Pyre with fellow Forlorns to oppose the Void-wielding Shadow Lord Guy&#x27;vok, then left to follow her dwarven companion Gaihan to Gaia. There she mastered dwarven runic magic and received mithral plate, until Guy&#x27;vok ambushed them, killed Gaihan and imprisoned her in a stasis capsule for some two thousand years. When the stasis lifted, new visions of a massive serpent and a strange crown followed her down a dwarven rail tunnel to the underground room where Baelfyre&#x27;s group was resting.</p>
     <h2 class="section-title" id="audrie-climb-heading">Level climb</h2>
     <section class="level-climb" id="level-climb" aria-labelledby="audrie-climb-heading" aria-describedby="audrie-climb-desc">
       <p class="sr-only" id="audrie-climb-desc">Audrie's character level as a stepped climb against real-world post date, stacked by class levels.</p>
@@ -265,9 +264,42 @@
         </script>
       </div>
     </section>
-    
+    <h2 class="section-title">Origin comic</h2>
   </main>
-
+  <section class="origin-reader" id="origin" aria-label="Origin comic">
+    <div id="reader"></div>
+    <noscript>
+      <div class="shell noscript">
+        <p>JavaScript is off, so page turning is unavailable. Page 1, Origin: Gloomwrought and the Midnight Pyre, is shown below.</p>
+        <img src="pages/audrie_p001.jpg" alt="The Tale of Audrie, page 1, Origin: Gloomwrought and the Midnight Pyre" width="2200" height="4800">
+      </div>
+    </noscript>
+  </section>
+  <script>
+    window.TALE = {
+      id: "audrie",
+      name: "Audrie",
+      title: "The Tale of Audrie",
+      home: "../",
+      pages: [
+  {
+    "subtitle": "Origin: Gloomwrought and the Midnight Pyre",
+    "src": "pages/audrie_p001.jpg",
+    "frames": "1–6",
+    "width": 2200,
+    "height": 4800
+  },
+  {
+    "subtitle": "Origin: Gaia, Stasis and the Awakening",
+    "src": "pages/audrie_p002.jpg",
+    "frames": "1–6",
+    "width": 2200,
+    "height": 4800
+  }
+]
+    };
+  </script>
+  <script src="../assets/reader.js"></script>
   <script src="../assets/climb.js"></script>
 </body>
 </html>
