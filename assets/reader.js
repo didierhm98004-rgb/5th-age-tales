@@ -22,6 +22,8 @@
  *
  * The open page is read from ?page=2, then from #2 or #page-2.
  * Page 1 is the default. Choosing a page writes ?page=N (page 1 omits it).
+ * On a character intro page, ?page=1 or #origin jumps to the origin comic.
+ * Other hashes such as #level-climb are left in place.
  * The bar under the comic holds Previous, Next, the page count, the page
  * field, and the Fit width / Full size choice. Enter or Go opens that page.
  */
@@ -82,23 +84,6 @@
     return n;
   }
 
-  function readRequestedPage() {
-    var params = new URLSearchParams(window.location.search);
-    if (params.has("page")) {
-      return clampPage(params.get("page")) || 1;
-    }
-    var hash = "";
-    try {
-      hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
-    } catch (error) {
-      hash = window.location.hash.replace(/^#/, "");
-    }
-    if (!hash) return 1;
-    var match = hash.match(/^(?:page[-=])?(\d+)$/i);
-    if (!match) return 1;
-    return clampPage(match[1]) || 1;
-  }
-
   function currentHash() {
     try {
       return decodeURIComponent(window.location.hash.replace(/^#/, ""));
@@ -111,15 +96,55 @@
     return /^(?:page[-=])?\d+$/i.test(hash);
   }
 
-  function urlFor(page) {
-    var url = new URL(window.location.href);
+  function readRequestedPage() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.has("page")) {
+      return clampPage(params.get("page")) || 1;
+    }
     var hash = currentHash();
-    // Keep in-page anchors such as #origin and #level-climb. Page hashes
-    // like #2 still become ?page=2, and page 1 stays a bare character URL.
-    if (!hash || isPageHash(hash)) url.hash = "";
+    if (!hash) return 1;
+    var match = hash.match(/^(?:page[-=])?(\d+)$/i);
+    if (!match) return 1;
+    return clampPage(match[1]) || 1;
+  }
+
+  function urlFor(page, keepSectionHash) {
+    var url = new URL(window.location.href);
+    var hash = "";
+    try {
+      hash = decodeURIComponent((url.hash || "").replace(/^#/, ""));
+    } catch (error) {
+      hash = (url.hash || "").replace(/^#/, "");
+    }
+    if (!keepSectionHash || !hash || isPageHash(hash)) url.hash = "";
     if (page <= 1) url.searchParams.delete("page");
     else url.searchParams.set("page", String(page));
     return url;
+  }
+
+  function scrollToId(id) {
+    var target = document.getElementById(id);
+    if (!target) return;
+    target.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start"
+    });
+  }
+
+  function revealDeepLink(search, hash) {
+    var params = new URLSearchParams(search || "");
+    var origin = document.getElementById("origin");
+    var wantsOrigin = origin && (
+      params.has("page") ||
+      hash === "origin" ||
+      hash === "page-1" ||
+      hash === "page=1"
+    );
+    if (wantsOrigin) {
+      scrollToId("origin");
+      return;
+    }
+    if (hash && !isPageHash(hash)) scrollToId(hash);
   }
 
   function sameUrl(url) {
@@ -422,7 +447,7 @@
     preload(number);
 
     if (options.history === "push" || options.history === "replace") {
-      var url = urlFor(number);
+      var url = urlFor(number, options.keepSectionHash);
       if (!sameUrl(url)) {
         var state = { page: number };
         if (options.history === "push") history.pushState(state, "", url);
@@ -464,7 +489,10 @@
 
   applyZoom(storedZoom());
 
+  var requestedSearch = window.location.search;
+  var requestedHash = currentHash();
   var initial = readRequestedPage();
-  var initialMode = sameUrl(urlFor(initial)) ? "none" : "replace";
-  show(initial, { history: initialMode, scroll: false });
+  var initialMode = sameUrl(urlFor(initial, true)) ? "none" : "replace";
+  show(initial, { history: initialMode, scroll: false, keepSectionHash: true });
+  revealDeepLink(requestedSearch, requestedHash);
 })();
