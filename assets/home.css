@@ -29,5 +29,5 @@ body.home .tale-card-name {
 
 body.home .tale-face-art img {
   object-fit: cover;
-  object-position: 50% 15%;
+  object-position: center top;
 }
