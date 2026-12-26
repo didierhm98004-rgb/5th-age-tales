@@ -28,10 +28,8 @@
     <dl class="char-facts">
         <div><dt>Race</dt><dd>Silver Dragonborn</dd></div>
         <div><dt>Class</dt><dd>Paladin 12 / Warlock 2</dd></div>
-        <div><dt>XP</dt><dd>141,516 (as of 7 May 2026 (sheet))</dd></div>
         <div><dt>Level</dt><dd>14 (recorded from level 5)</dd></div>
     </dl>
-    <p class="char-bio">Thaltis Kosha Tesper is a silver dragonborn paladin and warlock of the Arytiss Dragon Clan of Abeir, descendants of Tespah Aurix Arytiss. When the Anarchs destroyed his family, he crossed to Toril through the rift at the Well of Dragons, disguised as a white chromatic dragonborn, and took refuge in Candlekeep, where he grew up and befriended the half-elf Zilrean. Putting on a helmet, he was brought before the ancient gold dragon Tespah and accepted his ancestor's pact. His ancestor Aerich Arytiss once found the Sword of Justice in a Forgotten Tomb near the village of Khelb.</p>
     <section class="level-climb" id="level-climb" aria-labelledby="thaltis-climb-heading" aria-describedby="thaltis-climb-desc">
       <p class="sr-only" id="thaltis-climb-desc">Thaltis's character level as a stepped climb against real-world post date, stacked by class levels.</p>
       <div class="climb-plate">
@@ -175,6 +173,14 @@
               <dd class="climb-tip-xp"></dd>
             </div>
           </dl>
+          <div class="climb-tip-hp" hidden>
+            <p class="climb-tip-hp-label">HP roll</p>
+            <ul class="climb-tip-hp-list"></ul>
+          </div>
+          <div class="climb-tip-hp-earlier" hidden>
+            <p class="climb-tip-hp-label">Earlier HP rolls</p>
+            <ul class="climb-tip-hp-earlier-list"></ul>
+          </div>
           <p class="climb-tip-note" hidden></p>
         </div>
         <script type="application/json" class="climb-data">
@@ -228,7 +234,16 @@
         "color": "#F2D06B"
       }
     ],
-    "xp": 23002
+    "xp": 23002,
+    "hpRolls": [
+      {
+        "level": 7,
+        "class": "paladin",
+        "die": "1d10",
+        "roll": 7,
+        "gained": 7
+      }
+    ]
   },
   {
     "n": 4,
@@ -279,7 +294,16 @@
         "color": "#F2D06B"
       }
     ],
-    "xp": 65486
+    "xp": 65486,
+    "hpRolls": [
+      {
+        "level": 10,
+        "class": "paladin",
+        "die": "1d10",
+        "roll": 4,
+        "gained": 6
+      }
+    ]
   },
   {
     "n": 7,

@@ -28,11 +28,8 @@
     <dl class="char-facts">
         <div><dt>Race</dt><dd>Goblin</dd></div>
         <div><dt>Class</dt><dd>Rogue 3</dd></div>
-        <div><dt>Alignment</dt><dd>CN</dd></div>
-        <div><dt>XP</dt><dd>1,553 (as of 28 Oct 2026)</dd></div>
         <div><dt>Level</dt><dd>3 (recorded from level 2)</dd></div>
     </dl>
-    <p class="char-bio">Nyx Uaine is a goblin rogue, a changeling child left with the Neverwinter tinkers Trudy and Maxten Uaine, who placed her in an orphanage when her goblin nature showed. She survived the streets and became a lookout, pickpocket and smuggler for the Velvet Noose, hiding her weakness to cold iron. Sent to deliver a velvet pouch, she opened it and freed Jimothy, a Glimmerwing sprite caged in cold iron. The two crossed into the Feywild near Mount Hotenow; when a purple meteor brought an aberrant haze, they fled into the Feydark and met refugee Faevlins ruled by the pale elf Bone, just as four tall strangers arrived who did not speak Sylvan.</p>
     <section class="level-climb" id="level-climb" aria-labelledby="nyx-climb-heading" aria-describedby="nyx-climb-desc">
       <p class="sr-only" id="nyx-climb-desc">Nyx's character level as a stepped climb against real-world post date, stacked by class levels.</p>
       <div class="climb-plate">
@@ -90,6 +87,14 @@
               <dd class="climb-tip-xp"></dd>
             </div>
           </dl>
+          <div class="climb-tip-hp" hidden>
+            <p class="climb-tip-hp-label">HP roll</p>
+            <ul class="climb-tip-hp-list"></ul>
+          </div>
+          <div class="climb-tip-hp-earlier" hidden>
+            <p class="climb-tip-hp-label">Earlier HP rolls</p>
+            <ul class="climb-tip-hp-earlier-list"></ul>
+          </div>
           <p class="climb-tip-note" hidden></p>
         </div>
         <script type="application/json" class="climb-data">
@@ -109,7 +114,17 @@
         "color": "#4F8DF7"
       }
     ],
-    "xp": 300
+    "xp": 300,
+    "hpRolls": [
+      {
+        "level": 2,
+        "class": "rogue",
+        "die": "1d8",
+        "roll": 8,
+        "gained": 8,
+        "date": "13 Sep 2026"
+      }
+    ]
   },
   {
     "n": 2,
@@ -126,7 +141,16 @@
         "color": "#4F8DF7"
       }
     ],
-    "xp": 979
+    "xp": 979,
+    "hpRolls": [
+      {
+        "level": 3,
+        "class": "rogue",
+        "die": "1d8",
+        "roll": 4,
+        "gained": 5
+      }
+    ]
   }
 ]
         </script>
