@@ -99,9 +99,24 @@
     return clampPage(match[1]) || 1;
   }
 
+  function currentHash() {
+    try {
+      return decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    } catch (error) {
+      return window.location.hash.replace(/^#/, "");
+    }
+  }
+
+  function isPageHash(hash) {
+    return /^(?:page[-=])?\d+$/i.test(hash);
+  }
+
   function urlFor(page) {
     var url = new URL(window.location.href);
-    url.hash = "";
+    var hash = currentHash();
+    // Keep in-page anchors such as #origin and #level-climb. Page hashes
+    // like #2 still become ?page=2, and page 1 stays a bare character URL.
+    if (!hash || isPageHash(hash)) url.hash = "";
     if (page <= 1) url.searchParams.delete("page");
     else url.searchParams.set("page", String(page));
     return url;
