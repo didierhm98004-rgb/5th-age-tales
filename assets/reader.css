@@ -833,6 +833,19 @@ body.climb-page {
   user-select: none;
 }
 
+.climb-scroll svg.is-wide-months {
+  max-width: none;
+}
+
+.climb-page .climb-scroll svg {
+  overflow: visible;
+}
+
+.climb-months text {
+  font-family: var(--sans);
+  pointer-events: none;
+}
+
 .climb-mark {
   cursor: pointer;
   touch-action: manipulation;
@@ -944,6 +957,50 @@ body.climb-page {
 .climb-tip-hp-list li + li,
 .climb-tip-hp-earlier-list li + li {
   margin-top: 4px;
+}
+
+.climb-hp-rolls {
+  margin: 0 16px 18px;
+  padding: 14px 0 0;
+  border-top: 1px solid #3A3A44;
+}
+
+.climb-hp-rolls-title {
+  margin: 0 0 10px;
+  color: #E8E3D8;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.climb-hp-rolls-table {
+  color: #E8E3D8;
+}
+
+.climb-hp-rolls-table tbody tr[role="button"] {
+  cursor: pointer;
+}
+
+.climb-hp-rolls-table tbody tr[role="button"]:hover,
+.climb-hp-rolls-table tbody tr.is-on {
+  background: #23212B;
+}
+
+.climb-hp-rolls-table tbody tr[role="button"]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+@media (max-width: 700px) {
+  .climb-hp-rolls-table {
+    font-size: 0.84rem;
+  }
+
+  .climb-hp-rolls-table th,
+  .climb-hp-rolls-table td {
+    padding: 7px 6px;
+  }
 }
 
 .climb-legend {
@@ -1195,6 +1252,10 @@ body.climb-page {
     width: 1080px;
     max-width: none;
   }
+
+  .climb-scroll svg.is-wide-months {
+    width: max(1080px, var(--climb-svg-width, 1080px));
+  }
 }
 
 @media (max-width: 700px) {
@@ -1209,6 +1270,16 @@ body.climb-page {
   .climb-scroll svg {
     width: 1080px;
     max-width: none;
+  }
+
+  .climb-scroll svg.is-wide-months {
+    width: max(1080px, var(--climb-svg-width, 1080px));
+  }
+
+  .climb-tip,
+  .climb-hp-rolls {
+    margin-left: 10px;
+    margin-right: 10px;
   }
 
   .climb-tip {
