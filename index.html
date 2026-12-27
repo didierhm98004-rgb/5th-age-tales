@@ -9,6 +9,23 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/reader.css">
   <link rel="stylesheet" href="./assets/home.css">
+  <style>
+    /* Home card portraits: full head-and-shoulders close-up on a pure black backdrop. */
+    body.home .tale-face-art {
+      background: #000000;
+    }
+
+    body.home .tale-face-art img {
+      object-fit: contain;
+      object-position: center bottom;
+      background: #000000;
+    }
+
+    body.home .tale-face:hover .tale-face-art img,
+    body.home .tale-face:focus-visible .tale-face-art img {
+      transform: none;
+    }
+  </style>
 </head>
 <body class="home">
   <header class="topbar">
@@ -25,7 +42,7 @@
       <article class="tale-card">
         <a class="tale-face" href="./alenia/?page=1">
           <span class="tale-face-art">
-            <img src="./images/alenia_portrait.jpg" alt="" width="494" height="640">
+            <img src="./images/alenia_portrait.jpg" alt="" width="640" height="640">
           </span>
           <span class="tale-face-copy">
             <h2 class="tale-card-name" id="alenia-tale">Alenia</h2>
@@ -50,7 +67,7 @@
       <article class="tale-card">
         <a class="tale-face" href="./apollo/?page=1">
           <span class="tale-face-art">
-            <img src="./images/apollo_portrait.jpg" alt="" width="300" height="300">
+            <img src="./images/apollo_portrait.jpg" alt="" width="640" height="640">
           </span>
           <span class="tale-face-copy">
             <h2 class="tale-card-name" id="apollo-tale">Apollo</h2>
@@ -75,7 +92,7 @@
       <article class="tale-card">
         <a class="tale-face" href="./ash/?page=1">
           <span class="tale-face-art">
-            <img src="./images/ash_portrait.jpg" alt="" width="640" height="585">
+            <img src="./images/ash_portrait.jpg" alt="" width="640" height="640">
           </span>
           <span class="tale-face-copy">
             <h2 class="tale-card-name" id="ash-tale">Ash</h2>
@@ -99,7 +116,7 @@
       <article class="tale-card">
         <a class="tale-face" href="./audrie/?page=1">
           <span class="tale-face-art">
-            <img src="./images/audrie_portrait.jpg" alt="" width="446" height="640">
+            <img src="./images/audrie_portrait.jpg" alt="" width="640" height="640">
           </span>
           <span class="tale-face-copy">
             <h2 class="tale-card-name" id="audrie-tale">Audrie</h2>
@@ -123,7 +140,7 @@
       <article class="tale-card">
         <a class="tale-face" href="./baelfyre/?page=1">
           <span class="tale-face-art">
-            <img src="./images/baelfyre_portrait.jpg" alt="" width="300" height="300">
+            <img src="./images/baelfyre_portrait.jpg" alt="" width="640" height="640">
           </span>
           <span class="tale-face-copy">
             <h2 class="tale-card-name" id="baelfyre-tale">Baelfyre</h2>
@@ -148,7 +165,7 @@
       <article class="tale-card">
         <a class="tale-face" href="./julian/?page=1">
           <span class="tale-face-art">
-            <img src="./images/julian_portrait.jpg" alt="" width="427" height="640">
+            <img src="./images/julian_portrait.jpg" alt="" width="640" height="640">
           </span>
           <span class="tale-face-copy">
             <h2 class="tale-card-name" id="julian-tale">Brother Julian</h2>
@@ -173,7 +190,7 @@
       <article class="tale-card">
         <a class="tale-face" href="./cassian/?page=1">
           <span class="tale-face-art">
-            <img src="./images/cassian_portrait.jpg" alt="" width="500" height="500">
+            <img src="./images/cassian_portrait.jpg" alt="" width="640" height="640">
           </span>
           <span class="tale-face-copy">
             <h2 class="tale-card-name" id="cassian-tale">Cassian</h2>
@@ -197,7 +214,7 @@
       <article class="tale-card">
         <a class="tale-face" href="./cordelia/?page=1">
           <span class="tale-face-art">
-            <img src="./images/cordelia_portrait.jpg" alt="" width="380" height="540">
+            <img src="./images/cordelia_portrait.jpg" alt="" width="640" height="640">
           </span>
           <span class="tale-face-copy">
             <h2 class="tale-card-name" id="cordelia-tale">Cordelia</h2>
@@ -221,7 +238,7 @@
       <article class="tale-card">
         <a class="tale-face" href="./ember/?page=1">
           <span class="tale-face-art">
-            <img src="./images/ember_portrait.jpg" alt="" width="637" height="625">
+            <img src="./images/ember_portrait.jpg" alt="" width="640" height="640">
           </span>
           <span class="tale-face-copy">
             <h2 class="tale-card-name" id="ember-tale">Ember</h2>
@@ -246,7 +263,7 @@
       <article class="tale-card">
         <a class="tale-face" href="./fenris/?page=1">
           <span class="tale-face-art">
-            <img src="./images/fenris_portrait.jpg" alt="" width="413" height="640">
+            <img src="./images/fenris_portrait.jpg" alt="" width="640" height="640">
           </span>
           <span class="tale-face-copy">
             <h2 class="tale-card-name" id="fenris-tale">Fenris</h2>
@@ -295,7 +312,7 @@
       <article class="tale-card">
         <a class="tale-face" href="./grail/?page=1">
           <span class="tale-face-art">
-            <img src="./images/grail_portrait.jpg" alt="" width="547" height="640">
+            <img src="./images/grail_portrait.jpg" alt="" width="640" height="640">
           </span>
           <span class="tale-face-copy">
             <h2 class="tale-card-name" id="grail-tale">Grail</h2>
@@ -345,7 +362,7 @@
       <article class="tale-card">
         <a class="tale-face" href="./listen-wind/?page=1">
           <span class="tale-face-art">
-            <img src="./images/listen-wind_portrait.jpg" alt="" width="626" height="626">
+            <img src="./images/listen-wind_portrait.jpg" alt="" width="640" height="640">
           </span>
           <span class="tale-face-copy">
             <h2 class="tale-card-name" id="listen-wind-tale">Listens to Wind</h2>
@@ -370,7 +387,7 @@
       <article class="tale-card">
         <a class="tale-face" href="./nesta/?page=1">
           <span class="tale-face-art">
-            <img src="./images/nesta_portrait.jpg" alt="" width="462" height="640">
+            <img src="./images/nesta_portrait.jpg" alt="" width="640" height="640">
           </span>
           <span class="tale-face-copy">
             <h2 class="tale-card-name" id="nesta-tale">Nesta</h2>

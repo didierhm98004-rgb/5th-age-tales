@@ -27,7 +27,17 @@ body.home .tale-card-name {
   overflow-wrap: anywhere;
 }
 
+body.home .tale-face-art {
+  background: #000000;
+}
+
 body.home .tale-face-art img {
-  object-fit: cover;
-  object-position: center top;
+  object-fit: contain;
+  object-position: center bottom;
+  background: #000000;
+}
+
+body.home .tale-face:hover .tale-face-art img,
+body.home .tale-face:focus-visible .tale-face-art img {
+  transform: none;
 }
