@@ -57,11 +57,11 @@
 
     /* Dead characters: ghostly portrait, larger skull. Combine with inactive grayscale. */
     body.home .tale-card.is-dead .tale-face-art img:not(.tale-letter) {
-      opacity: 0.8;
-      filter: saturate(0.55) brightness(1.14) contrast(0.92);
+      opacity: 0.92;
+      filter: saturate(0.82) brightness(1.03) contrast(0.98) drop-shadow(0 0 9px rgba(176, 206, 224, 0.42));
     }
     body.home .tale-card.is-inactive.is-dead .tale-face-art img:not(.tale-letter) {
-      filter: grayscale(1) saturate(0.45) brightness(1.14) contrast(0.92);
+      filter: grayscale(1) brightness(1.03) contrast(0.98) drop-shadow(0 0 9px rgba(176, 206, 224, 0.38));
     }
     body.home .tale-card.is-dead .tale-face-art img.tale-letter {
       filter: none;
@@ -74,9 +74,8 @@
       pointer-events: none;
       z-index: 1;
       background:
-        radial-gradient(ellipse at 50% 40%, rgba(226, 236, 242, 0.2) 0%, rgba(176, 198, 214, 0.16) 58%, rgba(150, 176, 196, 0.22) 100%);
-      box-shadow: inset 0 0 26px rgba(198, 220, 232, 0.32);
-      mix-blend-mode: screen;
+        radial-gradient(ellipse at 50% 42%, rgba(196, 216, 228, 0.1) 0%, rgba(176, 198, 214, 0.08) 46%, transparent 72%);
+      box-shadow: inset 0 0 18px rgba(198, 220, 232, 0.16);
     }
     body.home .tale-card.is-dead .tale-face-copy {
       z-index: 3;
@@ -153,7 +152,16 @@
       height: 22px;
       position: relative;
       z-index: 1;
-      filter: drop-shadow(0 0 3px rgba(255, 248, 214, 0.95));
+      filter:
+        drop-shadow(0 0 0.6px #000)
+        drop-shadow(0 0 1.1px #000)
+        drop-shadow(0 0 5px rgba(255, 248, 220, 0.95))
+        drop-shadow(0 0 12px rgba(255, 220, 130, 0.78))
+        drop-shadow(0 0 20px rgba(255, 200, 86, 0.46));
+    }
+    body.home .tale-card.is-resurrected .tale-skull svg path[stroke] {
+      stroke: #050302;
+      stroke-width: 1.7;
     }
     body.home .tale-card.is-resurrected .tale-skull::before {
       content: "";
@@ -163,20 +171,15 @@
       width: 66px;
       height: 66px;
       transform: translate(-50%, -50%);
-      border-radius: 50%;
       pointer-events: none;
       z-index: 0;
-      background: radial-gradient(circle,
-        rgba(255, 252, 236, 0.98) 0%,
-        rgba(255, 236, 168, 0.92) 28%,
-        rgba(255, 214, 96, 0.78) 48%,
-        rgba(255, 196, 64, 0.38) 66%,
-        rgba(255, 196, 64, 0.1) 76%,
-        transparent 82%);
-      box-shadow:
-        0 0 10px 3px rgba(255, 248, 214, 0.98),
-        0 0 20px 8px rgba(255, 220, 110, 0.78),
-        0 0 30px 12px rgba(255, 196, 64, 0.42);
+      background: radial-gradient(circle closest-side,
+        rgba(255, 250, 230, 0.48) 0%,
+        rgba(255, 240, 184, 0.7) 16%,
+        rgba(255, 224, 132, 0.52) 34%,
+        rgba(255, 208, 92, 0.26) 54%,
+        rgba(255, 196, 72, 0.09) 74%,
+        transparent 90%);
     }
     body.home .tale-card.is-resurrected > .tale-skull:nth-of-type(2) { left: 100px; }
     body.home .tale-card.is-resurrected > .tale-skull:nth-of-type(3) { left: 170px; }
