@@ -40,17 +40,149 @@
       filter: none;
     }
     body.home .tale-card { position: relative; }
+
+    /* Active characters: thicker gold frame around the portrait. Overlay so layout matches inactive cards. */
+    body.home .tale-card:not(.is-inactive) .tale-face::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 3px solid var(--gold);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    body.home .tale-face-art {
+      position: relative;
+    }
+
+    /* Dead characters: ghostly portrait, larger skull. Combine with inactive grayscale. */
+    body.home .tale-card.is-dead .tale-face-art img:not(.tale-letter) {
+      opacity: 0.84;
+      filter: grayscale(0.6) sepia(0.25) hue-rotate(160deg) saturate(1.25) brightness(1.18) contrast(0.9) blur(0.4px);
+      -webkit-mask-image: linear-gradient(to bottom, #000 55%, rgba(0,0,0,0.35) 100%);
+      mask-image: linear-gradient(to bottom, #000 55%, rgba(0,0,0,0.35) 100%);
+    }
+    body.home .tale-card.is-inactive.is-dead .tale-face-art img:not(.tale-letter) {
+      opacity: 0.7;
+      filter: grayscale(1) brightness(1.25) contrast(0.85) blur(0.4px);
+    }
+    body.home .tale-card.is-dead .tale-face-art img.tale-letter {
+      filter: none;
+      opacity: 1;
+    }
+    body.home .tale-card.is-dead .tale-face-art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(ellipse at 50% 42%, rgba(170, 210, 235, 0.12) 0%, rgba(150, 190, 220, 0.07) 40%, transparent 68%);
+      box-shadow: none;
+      mix-blend-mode: screen;
+    }
+    body.home .tale-card.is-dead .tale-face-copy {
+      z-index: 3;
+    }
+
     body.home .tale-skull {
       position: absolute;
       top: 8px;
       left: 8px;
-      z-index: 4;
+      z-index: 6;
       width: 22px;
       height: 22px;
       pointer-events: none;
       filter: none;
     }
     body.home .tale-skull svg { display: block; width: 22px; height: 22px; }
+
+    /* Confirmed deaths: skull three times the original 22px size, inside the gold frame. */
+    body.home .tale-card.is-dead .tale-skull {
+      top: 10px;
+      left: 10px;
+      width: 66px;
+      height: 66px;
+    }
+    body.home .tale-card.is-dead .tale-skull svg {
+      width: 66px;
+      height: 66px;
+    }
+
+    /* Several sibling skulls sit in a row instead of stacking. */
+    body.home .tale-card.is-dead > .tale-skull:nth-of-type(2) { left: 80px; }
+    body.home .tale-card.is-dead > .tale-skull:nth-of-type(3) { left: 150px; }
+    body.home .tale-card.is-dead > .tale-skull:nth-of-type(4) { left: 220px; }
+    body.home .tale-card.is-dead > .tale-skull:nth-of-type(n+5) { top: 80px; }
+    body.home .tale-card.is-dead > .tale-skull:nth-of-type(5) { left: 10px; }
+    body.home .tale-card.is-dead > .tale-skull:nth-of-type(6) { left: 80px; }
+
+    /* Wrapper for multiple skulls. */
+    body.home .tale-skulls {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 6;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 4px;
+      max-width: calc(100% - 20px);
+      pointer-events: none;
+      filter: none;
+    }
+    body.home .tale-card .tale-skulls .tale-skull,
+    body.home .tale-card.is-dead .tale-skulls .tale-skull,
+    body.home .tale-card.is-resurrected .tale-skulls .tale-skull {
+      position: relative;
+      top: auto;
+      left: auto;
+    }
+    body.home .tale-card.is-resurrected .tale-skulls {
+      top: 28px;
+      left: 28px;
+      gap: 28px;
+    }
+
+    /* Resurrected: original 22px skull with a bright halo comparable to the 66px dead skull. */
+    body.home .tale-card.is-resurrected .tale-skull {
+      top: 30px;
+      left: 30px;
+      width: 22px;
+      height: 22px;
+      overflow: visible;
+    }
+    body.home .tale-card.is-resurrected .tale-skull svg {
+      width: 22px;
+      height: 22px;
+      position: relative;
+      z-index: 1;
+      filter:
+        drop-shadow(0 0 0.6px #000)
+        drop-shadow(0 0 1.1px #000)
+        drop-shadow(0 0 5px rgba(255, 248, 220, 0.95))
+        drop-shadow(0 0 12px rgba(255, 220, 130, 0.78))
+        drop-shadow(0 0 20px rgba(255, 200, 86, 0.46));
+    }
+    body.home .tale-card.is-resurrected .tale-skull svg path[stroke] {
+      stroke: #050302;
+      stroke-width: 1.7;
+    }
+    body.home .tale-card.is-resurrected .tale-skull::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 76px;
+      height: 76px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle closest-side, rgba(255, 250, 228, 1) 0%, rgba(255, 250, 225, 1) 32%, rgba(255, 238, 165, 0.95) 46%, rgba(255, 220, 110, 0.65) 62%, rgba(255, 205, 80, 0.28) 80%, rgba(255, 196, 72, 0) 100%);
+    }
+    body.home .tale-card.is-resurrected > .tale-skull:nth-of-type(2) { left: 100px; }
+    body.home .tale-card.is-resurrected > .tale-skull:nth-of-type(3) { left: 170px; }
+    body.home .tale-card.is-resurrected > .tale-skull:nth-of-type(4) { left: 240px; }
   </style>
 </head>
 <body class="home">
@@ -482,7 +614,7 @@
             <span class="tale-face-cue">Read the tale →</span>
           </span>
         </a>
-        <span class="tale-skull" title="Confirmed death" aria-label="Confirmed death"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f4efe6" stroke="#1a120c" stroke-width="1.2" d="M12 2.2c-4.6 0-8 3.2-8 7.4 0 2.4 1.1 4.2 2.6 5.4v2.2c0 .8.6 1.4 1.4 1.4h.6v1.6c0 .7.5 1.2 1.2 1.2h.8v-1.6h1.2v1.6h.8c.7 0 1.2-.5 1.2-1.2v-1.6h.6c.8 0 1.4-.6 1.4-1.4V15c1.5-1.2 2.6-3 2.6-5.4 0-4.2-3.4-7.4-8-7.4z"/><circle cx="9" cy="10.2" r="1.7" fill="#1a120c"/><circle cx="15" cy="10.2" r="1.7" fill="#1a120c"/><path d="M12 12.2l-1 2h2z" fill="#1a120c"/></svg></span>
+        <span class="tale-skull" role="img" title="Confirmed death" aria-label="Confirmed death"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f4efe6" stroke="#1a120c" stroke-width="1.2" d="M12 2.2c-4.6 0-8 3.2-8 7.4 0 2.4 1.1 4.2 2.6 5.4v2.2c0 .8.6 1.4 1.4 1.4h.6v1.6c0 .7.5 1.2 1.2 1.2h.8v-1.6h1.2v1.6h.8c.7 0 1.2-.5 1.2-1.2v-1.6h.6c.8 0 1.4-.6 1.4-1.4V15c1.5-1.2 2.6-3 2.6-5.4 0-4.2-3.4-7.4-8-7.4z"/><circle cx="9" cy="10.2" r="1.7" fill="#1a120c"/><circle cx="15" cy="10.2" r="1.7" fill="#1a120c"/><path d="M12 12.2l-1 2h2z" fill="#1a120c"/></svg></span>
         <a class="tale-climb" href="./claude/climb/#level-climb" aria-label="Claude Haze&#x27;s level climb, Fighter 3, from level 1 to level 3">
           <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
             <path d="M 20.0,44.0 L 151.0,44.0 L 151.0,30.0 L 282.0,30.0 L 282.0,16.0 L 282.0,16.0 L 282.0,58.0 L 282.0,58.0 L 282.0,58.0 L 151.0,58.0 L 151.0,58.0 L 20.0,58.0 Z" fill="#D9622B" fill-opacity="0.85"/>
@@ -1014,7 +1146,7 @@
           </span>
         </a>
       </article>
-      <article class="tale-card">
+      <article class="tale-card is-dead">
         <a class="tale-face" href="./listen-wind/?page=1">
           <span class="tale-face-art">
             <img src="./images/listen-wind_portrait.jpg" alt="" width="640" height="640">
@@ -1024,6 +1156,7 @@
             <span class="tale-face-cue">Read the tale →</span>
           </span>
         </a>
+        <span class="tale-skull" role="img" title="Confirmed death" aria-label="Confirmed death"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f4efe6" stroke="#1a120c" stroke-width="1.2" d="M12 2.2c-4.6 0-8 3.2-8 7.4 0 2.4 1.1 4.2 2.6 5.4v2.2c0 .8.6 1.4 1.4 1.4h.6v1.6c0 .7.5 1.2 1.2 1.2h.8v-1.6h1.2v1.6h.8c.7 0 1.2-.5 1.2-1.2v-1.6h.6c.8 0 1.4-.6 1.4-1.4V15c1.5-1.2 2.6-3 2.6-5.4 0-4.2-3.4-7.4-8-7.4z"/><circle cx="9" cy="10.2" r="1.7" fill="#1a120c"/><circle cx="15" cy="10.2" r="1.7" fill="#1a120c"/><path d="M12 12.2l-1 2h2z" fill="#1a120c"/></svg></span>
         <a class="tale-climb" href="./listen-wind/climb/#level-climb" aria-label="Listens to Wind's level climb, Druid (Circle of the Moon) 8 / Barbarian 5, from level 11 to level 13">
           <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
             <path d="M 20.0,38.6 L 170.8,38.6 L 170.8,35.4 L 252.0,35.4 L 252.0,32.2 L 282.0,32.2 L 282.0,58.0 L 252.0,58.0 L 252.0,58.0 L 170.8,58.0 L 170.8,58.0 L 20.0,58.0 Z" fill="#58B368" fill-opacity="0.85"/>
@@ -1074,7 +1207,7 @@
             <span class="tale-face-cue">Read the tale →</span>
           </span>
         </a>
-        <span class="tale-skull" title="Confirmed death" aria-label="Confirmed death"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f4efe6" stroke="#1a120c" stroke-width="1.2" d="M12 2.2c-4.6 0-8 3.2-8 7.4 0 2.4 1.1 4.2 2.6 5.4v2.2c0 .8.6 1.4 1.4 1.4h.6v1.6c0 .7.5 1.2 1.2 1.2h.8v-1.6h1.2v1.6h.8c.7 0 1.2-.5 1.2-1.2v-1.6h.6c.8 0 1.4-.6 1.4-1.4V15c1.5-1.2 2.6-3 2.6-5.4 0-4.2-3.4-7.4-8-7.4z"/><circle cx="9" cy="10.2" r="1.7" fill="#1a120c"/><circle cx="15" cy="10.2" r="1.7" fill="#1a120c"/><path d="M12 12.2l-1 2h2z" fill="#1a120c"/></svg></span>
+        <span class="tale-skull" role="img" title="Confirmed death" aria-label="Confirmed death"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f4efe6" stroke="#1a120c" stroke-width="1.2" d="M12 2.2c-4.6 0-8 3.2-8 7.4 0 2.4 1.1 4.2 2.6 5.4v2.2c0 .8.6 1.4 1.4 1.4h.6v1.6c0 .7.5 1.2 1.2 1.2h.8v-1.6h1.2v1.6h.8c.7 0 1.2-.5 1.2-1.2v-1.6h.6c.8 0 1.4-.6 1.4-1.4V15c1.5-1.2 2.6-3 2.6-5.4 0-4.2-3.4-7.4-8-7.4z"/><circle cx="9" cy="10.2" r="1.7" fill="#1a120c"/><circle cx="15" cy="10.2" r="1.7" fill="#1a120c"/><path d="M12 12.2l-1 2h2z" fill="#1a120c"/></svg></span>
         <a class="tale-climb" href="./lucius/climb/#level-climb" aria-label="Lucius&#x27;s level climb, Cleric (Light) 4, level 4">
           <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
             <path d="M 111.0,16.0 L 191.0,16.0 L 191.0,58.0 L 111.0,58.0 Z" fill="#D8DEE9" fill-opacity="0.85"/>
@@ -1123,7 +1256,7 @@
             <span class="tale-face-cue">Read the tale →</span>
           </span>
         </a>
-        <span class="tale-skull" title="Confirmed death" aria-label="Confirmed death"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f4efe6" stroke="#1a120c" stroke-width="1.2" d="M12 2.2c-4.6 0-8 3.2-8 7.4 0 2.4 1.1 4.2 2.6 5.4v2.2c0 .8.6 1.4 1.4 1.4h.6v1.6c0 .7.5 1.2 1.2 1.2h.8v-1.6h1.2v1.6h.8c.7 0 1.2-.5 1.2-1.2v-1.6h.6c.8 0 1.4-.6 1.4-1.4V15c1.5-1.2 2.6-3 2.6-5.4 0-4.2-3.4-7.4-8-7.4z"/><circle cx="9" cy="10.2" r="1.7" fill="#1a120c"/><circle cx="15" cy="10.2" r="1.7" fill="#1a120c"/><path d="M12 12.2l-1 2h2z" fill="#1a120c"/></svg></span>
+        <span class="tale-skull" role="img" title="Confirmed death" aria-label="Confirmed death"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f4efe6" stroke="#1a120c" stroke-width="1.2" d="M12 2.2c-4.6 0-8 3.2-8 7.4 0 2.4 1.1 4.2 2.6 5.4v2.2c0 .8.6 1.4 1.4 1.4h.6v1.6c0 .7.5 1.2 1.2 1.2h.8v-1.6h1.2v1.6h.8c.7 0 1.2-.5 1.2-1.2v-1.6h.6c.8 0 1.4-.6 1.4-1.4V15c1.5-1.2 2.6-3 2.6-5.4 0-4.2-3.4-7.4-8-7.4z"/><circle cx="9" cy="10.2" r="1.7" fill="#1a120c"/><circle cx="15" cy="10.2" r="1.7" fill="#1a120c"/><path d="M12 12.2l-1 2h2z" fill="#1a120c"/></svg></span>
         <a class="tale-climb" href="./nash/climb/#level-climb" aria-label="Nash&#x27;s level climb, Paladin (Vengeance) 5, level 5">
           <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
             <path d="M 111.0,16.0 L 191.0,16.0 L 191.0,58.0 L 111.0,58.0 Z" fill="#F2D06B" fill-opacity="0.85"/>
@@ -1186,7 +1319,7 @@
           </span>
         </a>
       </article>
-      <article class="tale-card">
+      <article class="tale-card is-resurrected">
         <a class="tale-face" href="./torin/?page=1">
           <span class="tale-face-art">
             <img src="./images/torin_portrait.jpg" alt="" width="594" height="640">
@@ -1196,6 +1329,7 @@
             <span class="tale-face-cue">Read the tale →</span>
           </span>
         </a>
+        <span class="tale-skull" role="img" title="Died and resurrected" aria-label="Died and resurrected"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f4efe6" stroke="#1a120c" stroke-width="1.2" d="M12 2.2c-4.6 0-8 3.2-8 7.4 0 2.4 1.1 4.2 2.6 5.4v2.2c0 .8.6 1.4 1.4 1.4h.6v1.6c0 .7.5 1.2 1.2 1.2h.8v-1.6h1.2v1.6h.8c.7 0 1.2-.5 1.2-1.2v-1.6h.6c.8 0 1.4-.6 1.4-1.4V15c1.5-1.2 2.6-3 2.6-5.4 0-4.2-3.4-7.4-8-7.4z"/><circle cx="9" cy="10.2" r="1.7" fill="#1a120c"/><circle cx="15" cy="10.2" r="1.7" fill="#1a120c"/><path d="M12 12.2l-1 2h2z" fill="#1a120c"/></svg></span>
         <a class="tale-climb" href="./torin/climb/#level-climb" aria-label="Oakheart Torin's level climb, Cleric (War) 9 / Fighter 3, from level 8 to level 12">
           <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
             <path d="M 20.0,37.0 L 84.0,37.0 L 84.0,33.5 L 145.0,33.5 L 145.0,30.0 L 241.2,30.0 L 241.2,30.0 L 252.0,30.0 L 252.0,26.5 L 282.0,26.5 L 282.0,58.0 L 252.0,58.0 L 252.0,58.0 L 241.2,58.0 L 241.2,58.0 L 145.0,58.0 L 145.0,58.0 L 84.0,58.0 L 84.0,58.0 L 20.0,58.0 Z" fill="#D8DEE9" fill-opacity="0.85"/>
@@ -1509,14 +1643,14 @@
       <article class="tale-card is-inactive">
         <a class="tale-face" href="./cupcake/?page=1">
           <span class="tale-face-art">
-            <img class="tale-letter" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzAwMDAwMCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjkyIiByPSI1OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzZhNTZhIiBzdHJva2Utb3BhY2l0eT0iMC41NSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMTUwIiB5PSIxMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJb3dhbiBPbGQgU3R5bGUsIFBhbGF0aW5vIExpbm90eXBlLCBQYWxhdGlubywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iNTgiIGZpbGw9IiNjNmE1NmEiPlM8L3RleHQ+PC9zdmc+" alt="" width="640" height="640">
+            <img class="tale-portrait" src="./images/cupcake_portrait.jpg" alt="" width="640" height="640">
           </span>
           <span class="tale-face-copy">
             <h2 class="tale-card-name" id="cupcake-tale">Sir Cupcake Brownie</h2>
             <span class="tale-face-cue">Read the tale →</span>
           </span>
         </a>
-        <a class="tale-climb" href="./cupcake/climb/#level-climb" aria-label="Sir Cupcake Brownie&#x27;s level climb, Bard (College of Lore) 5, level 5">
+        <a class="tale-climb" href="./cupcake/climb/#level-climb" aria-label="Sir Cupcake Brownie&#x27;s level climb, Bard (College of Swords) 5, level 5">
           <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
             <path d="M 111.0,16.0 L 191.0,16.0 L 191.0,58.0 L 111.0,58.0 Z" fill="#C86DD7" fill-opacity="0.85"/>
             <path d="M 111.0,16.0 L 191.0,16.0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linejoin="miter"/>
@@ -1579,7 +1713,7 @@
           </span>
         </a>
       </article>
-      <article class="tale-card">
+      <article class="tale-card is-resurrected">
         <a class="tale-face" href="./thaltis/?page=1">
           <span class="tale-face-art">
             <img src="./images/thaltis_portrait.jpg" alt="" width="640" height="363">
@@ -1589,6 +1723,7 @@
             <span class="tale-face-cue">Read the tale →</span>
           </span>
         </a>
+        <span class="tale-skull" role="img" title="Died and resurrected" aria-label="Died and resurrected"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f4efe6" stroke="#1a120c" stroke-width="1.2" d="M12 2.2c-4.6 0-8 3.2-8 7.4 0 2.4 1.1 4.2 2.6 5.4v2.2c0 .8.6 1.4 1.4 1.4h.6v1.6c0 .7.5 1.2 1.2 1.2h.8v-1.6h1.2v1.6h.8c.7 0 1.2-.5 1.2-1.2v-1.6h.6c.8 0 1.4-.6 1.4-1.4V15c1.5-1.2 2.6-3 2.6-5.4 0-4.2-3.4-7.4-8-7.4z"/><circle cx="9" cy="10.2" r="1.7" fill="#1a120c"/><circle cx="15" cy="10.2" r="1.7" fill="#1a120c"/><path d="M12 12.2l-1 2h2z" fill="#1a120c"/></svg></span>
         <a class="tale-climb" href="./thaltis/climb/#level-climb" aria-label="Thaltis's level climb, Paladin 12 / Warlock 2, from level 5 to level 14">
           <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
             <path d="M 20.0,43.0 L 31.8,43.0 L 31.8,40.0 L 53.7,40.0 L 53.7,37.0 L 87.1,37.0 L 87.1,34.0 L 112.1,34.0 L 112.1,31.0 L 154.9,31.0 L 154.9,28.0 L 196.7,28.0 L 196.7,25.0 L 202.9,25.0 L 202.9,25.0 L 224.9,25.0 L 224.9,22.0 L 252.0,22.0 L 252.0,22.0 L 282.0,22.0 L 282.0,58.0 L 252.0,58.0 L 252.0,58.0 L 224.9,58.0 L 224.9,58.0 L 202.9,58.0 L 202.9,58.0 L 196.7,58.0 L 196.7,58.0 L 154.9,58.0 L 154.9,58.0 L 112.1,58.0 L 112.1,58.0 L 87.1,58.0 L 87.1,58.0 L 53.7,58.0 L 53.7,58.0 L 31.8,58.0 L 31.8,58.0 L 20.0,58.0 Z" fill="#F2D06B" fill-opacity="0.85"/>
@@ -1600,6 +1735,31 @@
           </svg>
           <span class="tale-climb-meta">
             <span class="tale-climb-range">5 → 14</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
+      <article class="tale-card is-inactive is-dead">
+        <a class="tale-face" href="./nicky/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-portrait" src="./images/nicky_portrait.jpg" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="nicky-tale">Thicky Nicky</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <span class="tale-skull" role="img" title="Confirmed death" aria-label="Confirmed death"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f4efe6" stroke="#1a120c" stroke-width="1.2" d="M12 2.2c-4.6 0-8 3.2-8 7.4 0 2.4 1.1 4.2 2.6 5.4v2.2c0 .8.6 1.4 1.4 1.4h.6v1.6c0 .7.5 1.2 1.2 1.2h.8v-1.6h1.2v1.6h.8c.7 0 1.2-.5 1.2-1.2v-1.6h.6c.8 0 1.4-.6 1.4-1.4V15c1.5-1.2 2.6-3 2.6-5.4 0-4.2-3.4-7.4-8-7.4z"/><circle cx="9" cy="10.2" r="1.7" fill="#1a120c"/><circle cx="15" cy="10.2" r="1.7" fill="#1a120c"/><path d="M12 12.2l-1 2h2z" fill="#1a120c"/></svg></span>
+        <a class="tale-climb" href="./nicky/climb/#level-climb" aria-label="Thicky Nicky&#x27;s level climb, Cleric (Arcana) 1, level 1">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <path d="M 111.0,16.0 L 191.0,16.0 L 191.0,58.0 L 111.0,58.0 Z" fill="#D8DEE9" fill-opacity="0.85"/>
+            <path d="M 111.0,16.0 L 191.0,16.0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linejoin="miter"/>
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="16" y="69" fill="#c4b8a8" font-size="11" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">1</text>
+            <text x="284" y="12" fill="#f4efe6" font-size="12" font-weight="700" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="end" stroke="#141210" stroke-width="3" paint-order="stroke" stroke-linejoin="round">1</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">Level 1</span>
             <span class="tale-climb-cue">View level climb →</span>
           </span>
         </a>
@@ -1893,7 +2053,7 @@
       <article class="tale-card is-inactive">
         <a class="tale-face" href="./xanavor/?page=1">
           <span class="tale-face-art">
-            <img class="tale-letter" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzAwMDAwMCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjkyIiByPSI1OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzZhNTZhIiBzdHJva2Utb3BhY2l0eT0iMC41NSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMTUwIiB5PSIxMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJb3dhbiBPbGQgU3R5bGUsIFBhbGF0aW5vIExpbm90eXBlLCBQYWxhdGlubywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iNTgiIGZpbGw9IiNjNmE1NmEiPlg8L3RleHQ+PC9zdmc+" alt="" width="640" height="640">
+            <img class="tale-portrait" src="./images/xanavor_portrait.jpg" alt="" width="640" height="640">
           </span>
           <span class="tale-face-copy">
             <h2 class="tale-card-name" id="xanavor-tale">Xanavor</h2>
@@ -1980,7 +2140,7 @@
           </span>
         </a>
       </article>
-      <article class="tale-card">
+      <article class="tale-card is-resurrected">
         <a class="tale-face" href="./zilrean/?page=1">
           <span class="tale-face-art">
             <img src="./images/zilrean_portrait.jpg" alt="" width="154" height="231">
@@ -1990,6 +2150,7 @@
             <span class="tale-face-cue">Read the tale →</span>
           </span>
         </a>
+        <span class="tale-skull" role="img" title="Died and resurrected" aria-label="Died and resurrected"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f4efe6" stroke="#1a120c" stroke-width="1.2" d="M12 2.2c-4.6 0-8 3.2-8 7.4 0 2.4 1.1 4.2 2.6 5.4v2.2c0 .8.6 1.4 1.4 1.4h.6v1.6c0 .7.5 1.2 1.2 1.2h.8v-1.6h1.2v1.6h.8c.7 0 1.2-.5 1.2-1.2v-1.6h.6c.8 0 1.4-.6 1.4-1.4V15c1.5-1.2 2.6-3 2.6-5.4 0-4.2-3.4-7.4-8-7.4z"/><circle cx="9" cy="10.2" r="1.7" fill="#1a120c"/><circle cx="15" cy="10.2" r="1.7" fill="#1a120c"/><path d="M12 12.2l-1 2h2z" fill="#1a120c"/></svg></span>
         <a class="tale-climb" href="./zilrean/climb/#level-climb" aria-label="Zilrean's level climb, Bard 13 / Rogue 1, from level 6 to level 14">
           <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
             <path d="M 20.0,40.0 L 44.4,40.0 L 44.4,37.0 L 73.3,37.0 L 73.3,34.0 L 103.3,34.0 L 103.3,31.0 L 148.8,31.0 L 148.8,28.0 L 181.1,28.0 L 181.1,25.0 L 197.9,25.0 L 197.9,22.0 L 252.0,22.0 L 252.0,19.0 L 282.0,19.0 L 282.0,58.0 L 252.0,58.0 L 252.0,58.0 L 197.9,58.0 L 197.9,58.0 L 181.1,58.0 L 181.1,58.0 L 148.8,58.0 L 148.8,58.0 L 103.3,58.0 L 103.3,58.0 L 73.3,58.0 L 73.3,58.0 L 44.4,58.0 L 44.4,58.0 L 20.0,58.0 Z" fill="#C86DD7" fill-opacity="0.85"/>
