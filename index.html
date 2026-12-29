@@ -26,6 +26,32 @@
       transform: none;
     }
   </style>
+
+  <style>
+    /* Archived characters outside the current Players category. */
+    /* Inactive cards: grayscale portraits, names, and graphs.
+       Keep the gold fallback initial gold (Henry). Do not filter .tale-letter. */
+    body.home .tale-card.is-inactive .tale-face-art img:not(.tale-letter),
+    body.home .tale-card.is-inactive .tale-face-copy,
+    body.home .tale-card.is-inactive .tale-climb {
+      filter: grayscale(1);
+    }
+    body.home .tale-card.is-inactive .tale-face-art img.tale-letter {
+      filter: none;
+    }
+    body.home .tale-card { position: relative; }
+    body.home .tale-skull {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 4;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      filter: none;
+    }
+    body.home .tale-skull svg { display: block; width: 22px; height: 22px; }
+  </style>
 </head>
 <body class="home">
   <header class="topbar">
@@ -211,6 +237,30 @@
           </span>
         </a>
       </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./chiwyll-montjoye/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-portrait" src="./images/chiwyll-montjoye_portrait.jpg" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="chiwyll-montjoye-tale">Chiwyll Montjoye</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./chiwyll-montjoye/climb/#level-climb" aria-label="Chiwyll Montjoye&#x27;s level climb, Paladin (Ancients) 5, from level 2 to level 5">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <path d="M 20.0,41.2 L 282.0,41.2 L 282.0,16.0 L 282.0,16.0 L 282.0,58.0 L 282.0,58.0 L 282.0,58.0 L 20.0,58.0 Z" fill="#F2D06B" fill-opacity="0.85"/>
+            <path d="M 20.0,41.2 L 282.0,41.2 L 282.0,16.0 L 282.0,16.0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linejoin="miter"/>
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="16" y="69" fill="#c4b8a8" font-size="11" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">2</text>
+            <text x="284" y="12" fill="#f4efe6" font-size="12" font-weight="700" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="end" stroke="#141210" stroke-width="3" paint-order="stroke" stroke-linejoin="round">5</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">2 → 5</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
       <article class="tale-card">
         <a class="tale-face" href="./cordelia/?page=1">
           <span class="tale-face-art">
@@ -231,6 +281,54 @@
           </svg>
           <span class="tale-climb-meta">
             <span class="tale-climb-range">9 → 14</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./diyar/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-portrait" src="./images/diyar_portrait.jpg" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="diyar-tale">Diyar</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./diyar/climb/#level-climb" aria-label="Diyar&#x27;s level climb, Cleric (Twilight) 7, level 7">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <path d="M 111.0,16.0 L 191.0,16.0 L 191.0,58.0 L 111.0,58.0 Z" fill="#D8DEE9" fill-opacity="0.85"/>
+            <path d="M 111.0,16.0 L 191.0,16.0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linejoin="miter"/>
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="16" y="69" fill="#c4b8a8" font-size="11" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">7</text>
+            <text x="284" y="12" fill="#f4efe6" font-size="12" font-weight="700" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="end" stroke="#141210" stroke-width="3" paint-order="stroke" stroke-linejoin="round">7</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">Level 7</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./dyshasin/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-portrait" src="./images/dyshasin_portrait.jpg" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="dyshasin-tale">Dyshasyn Hatchill</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./dyshasin/climb/#level-climb" aria-label="Dyshasyn Hatchill&#x27;s level climb, Barbarian 10, from level 2 to level 10">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <path d="M 20.0,49.6 L 52.8,49.6 L 52.8,45.4 L 85.5,45.4 L 85.5,41.2 L 118.2,41.2 L 118.2,37.0 L 151.0,37.0 L 151.0,32.8 L 183.8,32.8 L 183.8,28.6 L 216.5,28.6 L 216.5,24.4 L 249.2,24.4 L 249.2,20.2 L 282.0,20.2 L 282.0,16.0 L 282.0,16.0 L 282.0,58.0 L 282.0,58.0 L 282.0,58.0 L 249.2,58.0 L 249.2,58.0 L 216.5,58.0 L 216.5,58.0 L 183.8,58.0 L 183.8,58.0 L 151.0,58.0 L 151.0,58.0 L 118.2,58.0 L 118.2,58.0 L 85.5,58.0 L 85.5,58.0 L 52.8,58.0 L 52.8,58.0 L 20.0,58.0 Z" fill="#C83E3B" fill-opacity="0.85"/>
+            <path d="M 20.0,49.6 L 52.8,49.6 L 52.8,45.4 L 85.5,45.4 L 85.5,41.2 L 118.2,41.2 L 118.2,37.0 L 151.0,37.0 L 151.0,32.8 L 183.8,32.8 L 183.8,28.6 L 216.5,28.6 L 216.5,24.4 L 249.2,24.4 L 249.2,20.2 L 282.0,20.2 L 282.0,16.0 L 282.0,16.0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linejoin="miter"/>
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="16" y="69" fill="#c4b8a8" font-size="11" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">2</text>
+            <text x="284" y="12" fill="#f4efe6" font-size="12" font-weight="700" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="end" stroke="#141210" stroke-width="3" paint-order="stroke" stroke-linejoin="round">10</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">2 → 10</span>
             <span class="tale-climb-cue">View level climb →</span>
           </span>
         </a>
@@ -309,6 +407,54 @@
           </span>
         </a>
       </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./ghost-cyphermancer/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-letter" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzAwMDAwMCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjkyIiByPSI1OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzZhNTZhIiBzdHJva2Utb3BhY2l0eT0iMC41NSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMTUwIiB5PSIxMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJb3dhbiBPbGQgU3R5bGUsIFBhbGF0aW5vIExpbm90eXBlLCBQYWxhdGlubywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iNTgiIGZpbGw9IiNjNmE1NmEiPkc8L3RleHQ+PC9zdmc+" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="ghost-cyphermancer-tale">Ghost Cyphermancer</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./ghost-cyphermancer/climb/#level-climb" aria-label="Ghost Cyphermancer&#x27;s level climb, Rogue (Arcane Trickster) 13, level 13">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <path d="M 111.0,16.0 L 191.0,16.0 L 191.0,58.0 L 111.0,58.0 Z" fill="#4F8DF7" fill-opacity="0.85"/>
+            <path d="M 111.0,16.0 L 191.0,16.0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linejoin="miter"/>
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="16" y="69" fill="#c4b8a8" font-size="11" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">13</text>
+            <text x="284" y="12" fill="#f4efe6" font-size="12" font-weight="700" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="end" stroke="#141210" stroke-width="3" paint-order="stroke" stroke-linejoin="round">13</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">Level 13</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./gidreth/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-portrait" src="./images/gidreth_portrait.jpg" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="gidreth-tale">Gidreth</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./gidreth/climb/#level-climb" aria-label="Gidreth&#x27;s level climb, Fighter (Rune Knight) 8, from level 5 to level 8">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <path d="M 20.0,31.8 L 282.0,31.8 L 282.0,16.0 L 282.0,16.0 L 282.0,58.0 L 282.0,58.0 L 282.0,58.0 L 20.0,58.0 Z" fill="#D9622B" fill-opacity="0.85"/>
+            <path d="M 20.0,31.8 L 282.0,31.8 L 282.0,16.0 L 282.0,16.0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linejoin="miter"/>
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="16" y="69" fill="#c4b8a8" font-size="11" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">5</text>
+            <text x="284" y="12" fill="#f4efe6" font-size="12" font-weight="700" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="end" stroke="#141210" stroke-width="3" paint-order="stroke" stroke-linejoin="round">8</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">5 → 8</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
       <article class="tale-card">
         <a class="tale-face" href="./grail/?page=1">
           <span class="tale-face-art">
@@ -329,6 +475,97 @@
           </svg>
           <span class="tale-climb-meta">
             <span class="tale-climb-range">Level 3</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./grisham/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-portrait" src="./images/grisham_portrait.jpg" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="grisham-tale">Grisham Moore</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./grisham/climb/#level-climb" aria-label="Grisham Moore&#x27;s level climb, no level history recorded">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="150" y="40" fill="#c4b8a8" font-size="12" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">No level history</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">No level history</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./hammer/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-letter" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzAwMDAwMCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjkyIiByPSI1OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzZhNTZhIiBzdHJva2Utb3BhY2l0eT0iMC41NSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMTUwIiB5PSIxMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJb3dhbiBPbGQgU3R5bGUsIFBhbGF0aW5vIExpbm90eXBlLCBQYWxhdGlubywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iNTgiIGZpbGw9IiNjNmE1NmEiPkg8L3RleHQ+PC9zdmc+" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="hammer-tale">Hammer</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./hammer/climb/#level-climb" aria-label="Hammer&#x27;s level climb, no level history recorded">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="150" y="40" fill="#c4b8a8" font-size="12" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">No level history</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">No level history</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./khadim/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-portrait" src="./images/khadim_portrait.jpg" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="khadim-tale">Khadim</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./khadim/climb/#level-climb" aria-label="Khadim&#x27;s level climb, Fighter 3, level 3">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <path d="M 111.0,16.0 L 191.0,16.0 L 191.0,58.0 L 111.0,58.0 Z" fill="#D9622B" fill-opacity="0.85"/>
+            <path d="M 111.0,16.0 L 191.0,16.0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linejoin="miter"/>
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="16" y="69" fill="#c4b8a8" font-size="11" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">3</text>
+            <text x="284" y="12" fill="#f4efe6" font-size="12" font-weight="700" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="end" stroke="#141210" stroke-width="3" paint-order="stroke" stroke-linejoin="round">3</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">Level 3</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./khalgrod/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-portrait" src="./images/khalgrod_portrait.jpg" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="khalgrod-tale">Khalgrod</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./khalgrod/climb/#level-climb" aria-label="Khalgrod&#x27;s level climb, Cleric 10, from level 1 to level 10">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <path d="M 20.0,53.8 L 49.1,53.8 L 49.1,58.0 L 78.2,58.0 L 78.2,58.0 L 107.3,58.0 L 107.3,58.0 L 136.4,58.0 L 136.4,37.0 L 165.6,37.0 L 165.6,58.0 L 194.7,58.0 L 194.7,58.0 L 223.8,58.0 L 223.8,58.0 L 252.9,58.0 L 252.9,20.2 L 282.0,20.2 L 282.0,16.0 L 282.0,16.0 L 282.0,58.0 L 282.0,58.0 L 282.0,58.0 L 252.9,58.0 L 252.9,58.0 L 223.8,58.0 L 223.8,58.0 L 194.7,58.0 L 194.7,58.0 L 165.6,58.0 L 165.6,58.0 L 136.4,58.0 L 136.4,58.0 L 107.3,58.0 L 107.3,58.0 L 78.2,58.0 L 78.2,58.0 L 49.1,58.0 L 49.1,58.0 L 20.0,58.0 Z" fill="#D8DEE9" fill-opacity="0.85"/>
+            <path d="M 20.0,53.8 L 49.1,53.8 L 49.1,49.6 L 78.2,49.6 L 78.2,45.4 L 107.3,45.4 L 107.3,41.2 L 136.4,41.2 L 136.4,37.0 L 165.6,37.0 L 165.6,32.8 L 194.7,32.8 L 194.7,28.6 L 223.8,28.6 L 223.8,24.4 L 252.9,24.4 L 252.9,20.2 L 282.0,20.2 L 282.0,16.0 L 282.0,16.0 L 282.0,16.0 L 282.0,16.0 L 282.0,20.2 L 252.9,20.2 L 252.9,58.0 L 223.8,58.0 L 223.8,58.0 L 194.7,58.0 L 194.7,58.0 L 165.6,58.0 L 165.6,37.0 L 136.4,37.0 L 136.4,58.0 L 107.3,58.0 L 107.3,58.0 L 78.2,58.0 L 78.2,58.0 L 49.1,58.0 L 49.1,53.8 L 20.0,53.8 Z" fill="#3E8E5A" fill-opacity="0.85"/>
+            <path d="M 20.0,53.8 L 49.1,53.8 L 49.1,49.6 L 78.2,49.6 L 78.2,45.4 L 107.3,45.4 L 107.3,41.2 L 136.4,41.2 L 136.4,37.0 L 165.6,37.0 L 165.6,32.8 L 194.7,32.8 L 194.7,28.6 L 223.8,28.6 L 223.8,24.4 L 252.9,24.4 L 252.9,20.2 L 282.0,20.2 L 282.0,16.0 L 282.0,16.0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linejoin="miter"/>
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="16" y="69" fill="#c4b8a8" font-size="11" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">1</text>
+            <text x="284" y="12" fill="#f4efe6" font-size="12" font-weight="700" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="end" stroke="#141210" stroke-width="3" paint-order="stroke" stroke-linejoin="round">10</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">1 → 10</span>
             <span class="tale-climb-cue">View level climb →</span>
           </span>
         </a>
@@ -380,6 +617,80 @@
           </svg>
           <span class="tale-climb-meta">
             <span class="tale-climb-range">11 → 13</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
+      <article class="tale-card is-inactive is-dead">
+        <a class="tale-face" href="./lucius/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-portrait" src="./images/lucius_portrait.jpg" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="lucius-tale">Lucius</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <span class="tale-skull" title="Confirmed death" aria-label="Confirmed death"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f4efe6" stroke="#1a120c" stroke-width="1.2" d="M12 2.2c-4.6 0-8 3.2-8 7.4 0 2.4 1.1 4.2 2.6 5.4v2.2c0 .8.6 1.4 1.4 1.4h.6v1.6c0 .7.5 1.2 1.2 1.2h.8v-1.6h1.2v1.6h.8c.7 0 1.2-.5 1.2-1.2v-1.6h.6c.8 0 1.4-.6 1.4-1.4V15c1.5-1.2 2.6-3 2.6-5.4 0-4.2-3.4-7.4-8-7.4z"/><circle cx="9" cy="10.2" r="1.7" fill="#1a120c"/><circle cx="15" cy="10.2" r="1.7" fill="#1a120c"/><path d="M12 12.2l-1 2h2z" fill="#1a120c"/></svg></span>
+        <a class="tale-climb" href="./lucius/climb/#level-climb" aria-label="Lucius&#x27;s level climb, Cleric (Light) 4, level 4">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <path d="M 111.0,16.0 L 191.0,16.0 L 191.0,58.0 L 111.0,58.0 Z" fill="#D8DEE9" fill-opacity="0.85"/>
+            <path d="M 111.0,16.0 L 191.0,16.0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linejoin="miter"/>
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="16" y="69" fill="#c4b8a8" font-size="11" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">4</text>
+            <text x="284" y="12" fill="#f4efe6" font-size="12" font-weight="700" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="end" stroke="#141210" stroke-width="3" paint-order="stroke" stroke-linejoin="round">4</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">Level 4</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./lumiroth/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-portrait" src="./images/lumiroth_portrait.jpg" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="lumiroth-tale">Lumiroth</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./lumiroth/climb/#level-climb" aria-label="Lumiroth&#x27;s level climb, Bard 8, from level 2 to level 8">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <path d="M 20.0,47.5 L 151.0,47.5 L 151.0,31.8 L 282.0,31.8 L 282.0,16.0 L 282.0,16.0 L 282.0,58.0 L 282.0,58.0 L 282.0,58.0 L 151.0,58.0 L 151.0,58.0 L 20.0,58.0 Z" fill="#C86DD7" fill-opacity="0.85"/>
+            <path d="M 20.0,47.5 L 151.0,47.5 L 151.0,31.8 L 282.0,31.8 L 282.0,16.0 L 282.0,16.0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linejoin="miter"/>
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="16" y="69" fill="#c4b8a8" font-size="11" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">2</text>
+            <text x="284" y="12" fill="#f4efe6" font-size="12" font-weight="700" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="end" stroke="#141210" stroke-width="3" paint-order="stroke" stroke-linejoin="round">8</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">2 → 8</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
+      <article class="tale-card is-inactive is-dead">
+        <a class="tale-face" href="./nash/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-portrait" src="./images/nash_portrait.jpg" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="nash-tale">Nash</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <span class="tale-skull" title="Confirmed death" aria-label="Confirmed death"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f4efe6" stroke="#1a120c" stroke-width="1.2" d="M12 2.2c-4.6 0-8 3.2-8 7.4 0 2.4 1.1 4.2 2.6 5.4v2.2c0 .8.6 1.4 1.4 1.4h.6v1.6c0 .7.5 1.2 1.2 1.2h.8v-1.6h1.2v1.6h.8c.7 0 1.2-.5 1.2-1.2v-1.6h.6c.8 0 1.4-.6 1.4-1.4V15c1.5-1.2 2.6-3 2.6-5.4 0-4.2-3.4-7.4-8-7.4z"/><circle cx="9" cy="10.2" r="1.7" fill="#1a120c"/><circle cx="15" cy="10.2" r="1.7" fill="#1a120c"/><path d="M12 12.2l-1 2h2z" fill="#1a120c"/></svg></span>
+        <a class="tale-climb" href="./nash/climb/#level-climb" aria-label="Nash&#x27;s level climb, Paladin (Vengeance) 5, level 5">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <path d="M 111.0,16.0 L 191.0,16.0 L 191.0,58.0 L 111.0,58.0 Z" fill="#F2D06B" fill-opacity="0.85"/>
+            <path d="M 111.0,16.0 L 191.0,16.0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linejoin="miter"/>
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="16" y="69" fill="#c4b8a8" font-size="11" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">5</text>
+            <text x="284" y="12" fill="#f4efe6" font-size="12" font-weight="700" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="end" stroke="#141210" stroke-width="3" paint-order="stroke" stroke-linejoin="round">5</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">Level 5</span>
             <span class="tale-climb-cue">View level climb →</span>
           </span>
         </a>
@@ -530,6 +841,72 @@
           </span>
         </a>
       </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./ragnar/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-portrait" src="./images/ragnar_portrait.jpg" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="ragnar-tale">Ragnar The Red</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./ragnar/climb/#level-climb" aria-label="Ragnar The Red&#x27;s level climb, Druid 5, level 5">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <path d="M 111.0,16.0 L 191.0,16.0 L 191.0,58.0 L 111.0,58.0 Z" fill="#58B368" fill-opacity="0.85"/>
+            <path d="M 111.0,16.0 L 191.0,16.0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linejoin="miter"/>
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="16" y="69" fill="#c4b8a8" font-size="11" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">5</text>
+            <text x="284" y="12" fill="#f4efe6" font-size="12" font-weight="700" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="end" stroke="#141210" stroke-width="3" paint-order="stroke" stroke-linejoin="round">5</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">Level 5</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./redstorm/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-letter" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzAwMDAwMCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjkyIiByPSI1OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzZhNTZhIiBzdHJva2Utb3BhY2l0eT0iMC41NSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMTUwIiB5PSIxMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJb3dhbiBPbGQgU3R5bGUsIFBhbGF0aW5vIExpbm90eXBlLCBQYWxhdGlubywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iNTgiIGZpbGw9IiNjNmE1NmEiPlI8L3RleHQ+PC9zdmc+" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="redstorm-tale">Redstorm</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./redstorm/climb/#level-climb" aria-label="Redstorm&#x27;s level climb, no level history recorded">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="150" y="40" fill="#c4b8a8" font-size="12" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">No level history</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">No level history</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./rolen/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-portrait" src="./images/rolen_portrait.jpg" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="rolen-tale">Rolen Ostoroth</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./rolen/climb/#level-climb" aria-label="Rolen Ostoroth&#x27;s level climb, no level history recorded">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="150" y="40" fill="#c4b8a8" font-size="12" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">No level history</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">No level history</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
       <article class="tale-card">
         <a class="tale-face" href="./sabiira/?page=1">
           <span class="tale-face-art">
@@ -550,6 +927,51 @@
           </svg>
           <span class="tale-climb-meta">
             <span class="tale-climb-range">Level 12</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./sarcosis/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-portrait" src="./images/sarcosis_portrait.jpg" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="sarcosis-tale">Sarcosis</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./sarcosis/climb/#level-climb" aria-label="Sarcosis&#x27;s level climb, no level history recorded">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="150" y="40" fill="#c4b8a8" font-size="12" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">No level history</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">No level history</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./seedeez/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-portrait" src="./images/seedeez_portrait.jpg" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="seedeez-tale">Seedeez Nuhtz</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./seedeez/climb/#level-climb" aria-label="Seedeez Nuhtz&#x27;s level climb, Bard 3, from level 2 to level 3">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <path d="M 20.0,30.0 L 282.0,30.0 L 282.0,16.0 L 282.0,16.0 L 282.0,58.0 L 282.0,58.0 L 282.0,58.0 L 20.0,58.0 Z" fill="#C86DD7" fill-opacity="0.85"/>
+            <path d="M 20.0,30.0 L 282.0,30.0 L 282.0,16.0 L 282.0,16.0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linejoin="miter"/>
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="16" y="69" fill="#c4b8a8" font-size="11" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">2</text>
+            <text x="284" y="12" fill="#f4efe6" font-size="12" font-weight="700" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="end" stroke="#141210" stroke-width="3" paint-order="stroke" stroke-linejoin="round">3</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">2 → 3</span>
             <span class="tale-climb-cue">View level climb →</span>
           </span>
         </a>
@@ -599,6 +1021,30 @@
           </svg>
           <span class="tale-climb-meta">
             <span class="tale-climb-range">Level 8</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./terra/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-letter" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzAwMDAwMCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjkyIiByPSI1OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzZhNTZhIiBzdHJva2Utb3BhY2l0eT0iMC41NSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMTUwIiB5PSIxMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJb3dhbiBPbGQgU3R5bGUsIFBhbGF0aW5vIExpbm90eXBlLCBQYWxhdGlubywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iNTgiIGZpbGw9IiNjNmE1NmEiPlQ8L3RleHQ+PC9zdmc+" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="terra-tale">Terra Stoneheart</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./terra/climb/#level-climb" aria-label="Terra Stoneheart&#x27;s level climb, Fighter 3, from level 2 to level 3">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <path d="M 20.0,30.0 L 282.0,30.0 L 282.0,16.0 L 282.0,16.0 L 282.0,58.0 L 282.0,58.0 L 282.0,58.0 L 20.0,58.0 Z" fill="#D9622B" fill-opacity="0.85"/>
+            <path d="M 20.0,30.0 L 282.0,30.0 L 282.0,16.0 L 282.0,16.0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linejoin="miter"/>
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="16" y="69" fill="#c4b8a8" font-size="11" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">2</text>
+            <text x="284" y="12" fill="#f4efe6" font-size="12" font-weight="700" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="end" stroke="#141210" stroke-width="3" paint-order="stroke" stroke-linejoin="round">3</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">2 → 3</span>
             <span class="tale-climb-cue">View level climb →</span>
           </span>
         </a>
@@ -677,6 +1123,55 @@
           </span>
         </a>
       </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./udym/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-portrait" src="./images/udym_portrait.jpg" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="udym-tale">Udym (Ooh-Deem) &quot;The Unwavering&quot;</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./udym/climb/#level-climb" aria-label="Udym (Ooh-Deem) &quot;The Unwavering&quot;&#x27;s level climb, Cleric 5, from level 2 to level 5">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <path d="M 20.0,41.2 L 107.3,41.2 L 107.3,32.8 L 194.7,32.8 L 194.7,24.4 L 282.0,24.4 L 282.0,16.0 L 282.0,16.0 L 282.0,58.0 L 282.0,58.0 L 282.0,58.0 L 194.7,58.0 L 194.7,58.0 L 107.3,58.0 L 107.3,58.0 L 20.0,58.0 Z" fill="#D8DEE9" fill-opacity="0.85"/>
+            <path d="M 20.0,41.2 L 107.3,41.2 L 107.3,32.8 L 194.7,32.8 L 194.7,24.4 L 282.0,24.4 L 282.0,16.0 L 282.0,16.0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linejoin="miter"/>
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="16" y="69" fill="#c4b8a8" font-size="11" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">2</text>
+            <text x="284" y="12" fill="#f4efe6" font-size="12" font-weight="700" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="end" stroke="#141210" stroke-width="3" paint-order="stroke" stroke-linejoin="round">5</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">2 → 5</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./ulysses/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-portrait" src="./images/ulysses_portrait.jpg" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="ulysses-tale">Ulysses</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./ulysses/climb/#level-climb" aria-label="Ulysses&#x27;s level climb, Cleric (Life) 7 / Artificer 1, from level 4 to level 8">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <path d="M 20.0,37.0 L 151.0,37.0 L 151.0,31.8 L 282.0,31.8 L 282.0,21.2 L 282.0,21.2 L 282.0,58.0 L 282.0,58.0 L 282.0,58.0 L 151.0,58.0 L 151.0,58.0 L 20.0,58.0 Z" fill="#D8DEE9" fill-opacity="0.85"/>
+            <path d="M 20.0,37.0 L 151.0,37.0 L 151.0,31.8 L 282.0,31.8 L 282.0,16.0 L 282.0,16.0 L 282.0,21.2 L 282.0,21.2 L 282.0,31.8 L 151.0,31.8 L 151.0,37.0 L 20.0,37.0 Z" fill="#B87333" fill-opacity="0.85"/>
+            <path d="M 20.0,37.0 L 151.0,37.0 L 151.0,31.8 L 282.0,31.8 L 282.0,16.0 L 282.0,16.0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linejoin="miter"/>
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="16" y="69" fill="#c4b8a8" font-size="11" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">4</text>
+            <text x="284" y="12" fill="#f4efe6" font-size="12" font-weight="700" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="end" stroke="#141210" stroke-width="3" paint-order="stroke" stroke-linejoin="round">8</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">4 → 8</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
       <article class="tale-card">
         <a class="tale-face" href="./vaelric/?page=1">
           <span class="tale-face-art">
@@ -723,6 +1218,27 @@
           </svg>
           <span class="tale-climb-meta">
             <span class="tale-climb-range">2 → 12</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./vlando/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-letter" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzAwMDAwMCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjkyIiByPSI1OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzZhNTZhIiBzdHJva2Utb3BhY2l0eT0iMC41NSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMTUwIiB5PSIxMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJb3dhbiBPbGQgU3R5bGUsIFBhbGF0aW5vIExpbm90eXBlLCBQYWxhdGlubywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iNTgiIGZpbGw9IiNjNmE1NmEiPlY8L3RleHQ+PC9zdmc+" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="vlando-tale">Vlando</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./vlando/climb/#level-climb" aria-label="Vlando&#x27;s level climb, no level history recorded">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="150" y="40" fill="#c4b8a8" font-size="12" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">No level history</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">No level history</span>
             <span class="tale-climb-cue">View level climb →</span>
           </span>
         </a>
@@ -775,6 +1291,30 @@
           </span>
         </a>
       </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./whiskers/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-portrait" src="./images/whiskers_portrait.jpg" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="whiskers-tale">Whiskerfang Moonstride</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./whiskers/climb/#level-climb" aria-label="Whiskerfang Moonstride&#x27;s level climb, Ranger 3, from level 2 to level 3">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <path d="M 20.0,30.0 L 282.0,30.0 L 282.0,16.0 L 282.0,16.0 L 282.0,58.0 L 282.0,58.0 L 282.0,58.0 L 20.0,58.0 Z" fill="#3E8E5A" fill-opacity="0.85"/>
+            <path d="M 20.0,30.0 L 282.0,30.0 L 282.0,16.0 L 282.0,16.0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linejoin="miter"/>
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="16" y="69" fill="#c4b8a8" font-size="11" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">2</text>
+            <text x="284" y="12" fill="#f4efe6" font-size="12" font-weight="700" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="end" stroke="#141210" stroke-width="3" paint-order="stroke" stroke-linejoin="round">3</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">2 → 3</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
       <article class="tale-card">
         <a class="tale-face" href="./wilhelm/?page=1">
           <span class="tale-face-art">
@@ -795,6 +1335,30 @@
           </svg>
           <span class="tale-climb-meta">
             <span class="tale-climb-range">11 → 12</span>
+            <span class="tale-climb-cue">View level climb →</span>
+          </span>
+        </a>
+      </article>
+      <article class="tale-card is-inactive">
+        <a class="tale-face" href="./yelcan/?page=1">
+          <span class="tale-face-art">
+            <img class="tale-portrait" src="./images/yelcan_portrait.jpg" alt="" width="640" height="640">
+          </span>
+          <span class="tale-face-copy">
+            <h2 class="tale-card-name" id="yelcan-tale">Yelcan</h2>
+            <span class="tale-face-cue">Read the tale →</span>
+          </span>
+        </a>
+        <a class="tale-climb" href="./yelcan/climb/#level-climb" aria-label="Yelcan&#x27;s level climb, Wizard (Bladesinging) 5, level 5">
+          <svg viewBox="0 0 300 72" aria-hidden="true" focusable="false">
+            <path d="M 111.0,16.0 L 191.0,16.0 L 191.0,58.0 L 111.0,58.0 Z" fill="#E8B23A" fill-opacity="0.85"/>
+            <path d="M 111.0,16.0 L 191.0,16.0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linejoin="miter"/>
+            <line x1="10" y1="58" x2="290" y2="58" stroke="#8f8476" stroke-width="0.8"/>
+            <text x="16" y="69" fill="#c4b8a8" font-size="11" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">5</text>
+            <text x="284" y="12" fill="#f4efe6" font-size="12" font-weight="700" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="end" stroke="#141210" stroke-width="3" paint-order="stroke" stroke-linejoin="round">5</text>
+          </svg>
+          <span class="tale-climb-meta">
+            <span class="tale-climb-range">Level 5</span>
             <span class="tale-climb-cue">View level climb →</span>
           </span>
         </a>
