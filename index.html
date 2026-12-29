@@ -184,11 +184,77 @@
     body.home .tale-card.is-resurrected > .tale-skull:nth-of-type(3) { left: 170px; }
     body.home .tale-card.is-resurrected > .tale-skull:nth-of-type(4) { left: 240px; }
   </style>
+
+  <style>
+    /* Home character filter: sits on the right of the top bar and hides inactive cards. */
+    body.home .topbar-inner {
+      flex-wrap: wrap;
+      padding-block: 8px;
+    }
+
+    body.home .char-filter {
+      margin-left: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    body.home .char-filter button {
+      appearance: none;
+      margin: 0;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    body.home .char-filter button:hover:not([aria-pressed="true"]) {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    body.home .char-filter button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    body.home .char-filter button[aria-pressed="true"] {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #1c140c;
+    }
+
+    body.home.filter-active .tale-card.is-inactive {
+      display: none;
+    }
+
+    @media (max-width: 520px) {
+      body.home .char-filter {
+        width: 100%;
+      }
+
+      body.home .char-filter button {
+        flex: 1 1 auto;
+        min-height: 44px;
+        padding: 0 10px;
+        font-size: 0.92rem;
+      }
+    }
+  </style>
 </head>
 <body class="home">
   <header class="topbar">
     <div class="topbar-inner">
       <span class="brand">5th Age Tales</span>
+      <div class="char-filter" role="group" aria-label="Character filter">
+        <button type="button" data-filter="active" aria-pressed="false">Active characters</button>
+        <button type="button" data-filter="all" aria-pressed="true">All characters</button>
+      </div>
     </div>
   </header>
   <main class="shell">
@@ -2504,5 +2570,26 @@
       </article>
     </nav>
   </main>
+  <script>
+    (function () {
+      var group = document.querySelector(".char-filter");
+      if (!group) return;
+      var buttons = group.querySelectorAll("button[data-filter]");
+      function setFilter(mode) {
+        document.body.classList.toggle("filter-active", mode === "active");
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].setAttribute(
+            "aria-pressed",
+            buttons[i].getAttribute("data-filter") === mode ? "true" : "false"
+          );
+        }
+      }
+      group.addEventListener("click", function (event) {
+        var button = event.target.closest("button[data-filter]");
+        if (!button || !group.contains(button)) return;
+        setFilter(button.getAttribute("data-filter"));
+      });
+    })();
+  </script>
 </body>
 </html>
