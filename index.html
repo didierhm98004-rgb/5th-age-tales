@@ -41,9 +41,14 @@
     }
     body.home .tale-card { position: relative; }
 
-    /* Active characters: thicker gold frame around the portrait. Inset so layout matches inactive cards. */
-    body.home .tale-card:not(.is-inactive) .tale-face-art {
-      box-shadow: inset 0 0 0 3px var(--gold);
+    /* Active characters: thicker gold frame around the portrait. Overlay so layout matches inactive cards. */
+    body.home .tale-card:not(.is-inactive) .tale-face::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 3px solid var(--gold);
+      pointer-events: none;
+      z-index: 5;
     }
 
     body.home .tale-face-art {
@@ -81,7 +86,7 @@
       position: absolute;
       top: 8px;
       left: 8px;
-      z-index: 4;
+      z-index: 6;
       width: 22px;
       height: 22px;
       pointer-events: none;
@@ -114,7 +119,7 @@
       position: absolute;
       top: 10px;
       left: 10px;
-      z-index: 4;
+      z-index: 6;
       display: flex;
       flex-direction: row;
       flex-wrap: wrap;
@@ -148,6 +153,7 @@
       height: 22px;
       position: relative;
       z-index: 1;
+      filter: drop-shadow(0 0 3px rgba(255, 248, 214, 0.95));
     }
     body.home .tale-card.is-resurrected .tale-skull::before {
       content: "";
@@ -161,15 +167,16 @@
       pointer-events: none;
       z-index: 0;
       background: radial-gradient(circle,
-        rgba(255, 248, 214, 0.98) 0%,
-        rgba(255, 226, 120, 0.72) 34%,
-        rgba(255, 204, 72, 0.32) 58%,
-        rgba(255, 196, 64, 0.08) 72%,
-        transparent 78%);
+        rgba(255, 252, 236, 0.98) 0%,
+        rgba(255, 236, 168, 0.92) 28%,
+        rgba(255, 214, 96, 0.78) 48%,
+        rgba(255, 196, 64, 0.38) 66%,
+        rgba(255, 196, 64, 0.1) 76%,
+        transparent 82%);
       box-shadow:
-        0 0 8px 3px rgba(255, 244, 196, 0.95),
-        0 0 18px 8px rgba(255, 214, 96, 0.7),
-        0 0 28px 12px rgba(255, 196, 64, 0.38);
+        0 0 10px 3px rgba(255, 248, 214, 0.98),
+        0 0 20px 8px rgba(255, 220, 110, 0.78),
+        0 0 30px 12px rgba(255, 196, 64, 0.42);
     }
     body.home .tale-card.is-resurrected > .tale-skull:nth-of-type(2) { left: 100px; }
     body.home .tale-card.is-resurrected > .tale-skull:nth-of-type(3) { left: 170px; }
