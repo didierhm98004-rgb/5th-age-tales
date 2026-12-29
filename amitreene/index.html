@@ -4,44 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Tale of Amitreene/Roxanne — 5th Age Tales</title>
-  <meta name="description" content="Amitreene/Roxanne. Origin comic coming soon.">
+  <meta name="description" content="The Tale of Amitreene/Roxanne. Page 1 is Origin. Share any page with ?page=4.">
   <meta name="theme-color" content="#0e0d0c">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/reader.css">
-  <style>
-    body.intro-page { --measure: 1180px; }
-    .char-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 22px; margin: 0 0 18px; padding: 16px 18px; background: var(--bg-raised); border: 1px solid var(--line); }
-    .char-facts div { min-width: 0; }
-    .char-facts dt { color: var(--gold); font-family: var(--sans); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; }
-    .char-facts dd { margin: 2px 0 0; }
-    .char-bio { max-width: 78ch; margin: 0 0 22px; line-height: 1.6; }
-    .origin-pending { max-width: 78ch; margin: 0 0 26px; padding: 12px 16px; border-left: 3px solid var(--gold); background: var(--bg-raised); color: var(--muted); }
-    .section-title { margin: 26px 0 12px; font-size: 1.35rem; letter-spacing: -0.01em; }
-  </style>
 </head>
-<body class="climb-page intro-page">
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="../">5th Age Tales</a>
-      <span class="crumb" aria-hidden="true">/</span>
-      <span class="crumb-current">Amitreene/Roxanne</span>
+<body>
+  <div id="reader"></div>
+  <noscript>
+    <div class="shell noscript">
+      <p>JavaScript is off, so page turning is unavailable. Page 1, Origin, is shown below.</p>
+      <img src="pages/amitreene_p001.jpg" alt="The Tale of Amitreene/Roxanne, page 1, Origin, frames 1–6" width="2200" height="4800">
     </div>
-  </header>
-  <main class="shell">
-    <header class="climb-page-head">
-      <div>
-        <h1 id="amitreene-heading">Amitreene/Roxanne</h1>
-        <p class="subtitle">The Tale of Amitreene/Roxanne · Level climb · 5</p>
-      </div>
-    </header>
-    <dl class="char-facts">
-        <div><dt>Race</dt><dd>Eladrin</dd></div>
-        <div><dt>Class</dt><dd>Wizard (Bladesinging) 5</dd></div>
-        <div><dt>Level</dt><dd>5</dd></div>
-    </dl>
-    <p class="char-bio">Amitreene/Roxanne is an Eladrin Wizard (Bladesinging) 5.</p>
-    <p class="origin-pending">The origin comic for this character is coming soon.</p>
-    <p><a class="read-comic" href="./climb/#level-climb">View level climb →</a></p>
-  </main>
+  </noscript>
+  <!--
+    Add a page by appending one object to pages and saving the file as
+    pages/amitreene_p00N.jpg. Paths are relative to this folder.
+  -->
+  <script>
+    window.TALE = {
+      id: "amitreene",
+      name: "Amitreene/Roxanne",
+      title: "The Tale of Amitreene/Roxanne",
+      home: "../",
+      pages: [
+  {
+    "subtitle": "Origin: princess of Shinaelestra",
+    "src": "pages/amitreene_p001.jpg",
+    "frames": "1–6",
+    "width": 2200,
+    "height": 4800
+  },
+  {
+    "subtitle": "Origin: the witch and the throne",
+    "src": "pages/amitreene_p002.jpg",
+    "frames": "7–12",
+    "width": 2200,
+    "height": 4800
+  },
+  {
+    "subtitle": "Origin: Connomae's plot",
+    "src": "pages/amitreene_p003.jpg",
+    "frames": "13–18",
+    "width": 2200,
+    "height": 4800
+  },
+  {
+    "subtitle": "Origin: Silverymoon and the road west",
+    "src": "pages/amitreene_p004.jpg",
+    "frames": "19–24",
+    "width": 2200,
+    "height": 4800
+  }
+]
+    };
+  </script>
+  <script src="../assets/reader.js"></script>
 </body>
 </html>
