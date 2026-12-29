@@ -41,3 +41,20 @@ body.home .tale-face:hover .tale-face-art img,
 body.home .tale-face:focus-visible .tale-face-art img {
   transform: none;
 }
+
+/* Portrait hover frame only after an origin tale is confirmed. Default: no change. */
+body.home .tale-face:hover::after,
+body.home .tale-face:focus-visible::after {
+  content: none;
+  border: none;
+}
+
+body.home .tale-face.has-origin:hover::after,
+body.home .tale-face.has-origin:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--gold);
+  pointer-events: none;
+  z-index: 2;
+}
