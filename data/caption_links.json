@@ -1,0 +1,1492 @@
+{
+ "aeren": [
+  {
+   "page": 1,
+   "image": "pages/aeren_p001.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Lorel",
+   "target": "../lorel/?page=1",
+   "box": [
+    618,
+    1421,
+    52,
+    18
+   ]
+  }
+ ],
+ "alenia": [
+  {
+   "page": 6,
+   "image": "pages/alenia_p006.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "James",
+   "target": "../james/?page=1",
+   "box": [
+    78,
+    1416,
+    74,
+    20
+   ]
+  },
+  {
+   "page": 6,
+   "image": "pages/alenia_p006.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Vathok",
+   "target": "../vathok/?page=1",
+   "box": [
+    1692,
+    2422,
+    79,
+    18
+   ]
+  }
+ ],
+ "alt": [
+  {
+   "page": 3,
+   "image": "pages/alt_p003.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Gaelin Nox",
+   "target": "../gaelin/?page=1",
+   "box": [
+    507,
+    1421,
+    74,
+    20
+   ]
+  },
+  {
+   "page": 3,
+   "image": "pages/alt_p003.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Kyro",
+   "target": "../kyro/?page=1",
+   "box": [
+    699,
+    3399,
+    46,
+    23
+   ]
+  },
+  {
+   "page": 3,
+   "image": "pages/alt_p003.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Ragnur Starkaxe",
+   "target": "../ragnur/?page=1",
+   "box": [
+    808,
+    3399,
+    80,
+    23
+   ]
+  }
+ ],
+ "amber": [
+  {
+   "page": 1,
+   "image": "pages/amber_p001.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Amitreene/Roxanne",
+   "target": "../amitreene/?page=1",
+   "box": [
+    1671,
+    2393,
+    111,
+    18
+   ]
+  },
+  {
+   "page": 3,
+   "image": "pages/amber_p003.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Gavrilla",
+   "target": "../gavrilla/?page=1",
+   "box": [
+    1224,
+    3433,
+    88,
+    18
+   ]
+  },
+  {
+   "page": 5,
+   "image": "pages/amber_p005.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Solva",
+   "target": "../solva/?page=1",
+   "box": [
+    1596,
+    2393,
+    60,
+    20
+   ]
+  }
+ ],
+ "amitreene": [
+  {
+   "page": 4,
+   "image": "pages/amitreene_p004.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Joren Binder",
+   "target": "../joren-binder/?page=1",
+   "box": [
+    462,
+    3399,
+    146,
+    20
+   ]
+  }
+ ],
+ "anguish": [
+  {
+   "page": 2,
+   "image": "pages/anguish_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Katya Grey",
+   "target": "../katya/?page=1",
+   "box": [
+    1344,
+    2393,
+    63,
+    23
+   ]
+  }
+ ],
+ "apollo": [
+  {
+   "page": 13,
+   "image": "pages/apollo_p013.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Celestra Mahidrevan",
+   "target": "../celestra-mahidrevan/?page=1",
+   "box": [
+    1662,
+    2354,
+    236,
+    23
+   ]
+  },
+  {
+   "page": 14,
+   "image": "pages/apollo_p014.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Alenia",
+   "target": "../alenia/?page=1",
+   "box": [
+    253,
+    2118,
+    71,
+    20
+   ]
+  },
+  {
+   "page": 14,
+   "image": "pages/apollo_p014.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Vathok",
+   "target": "../vathok/?page=1",
+   "box": [
+    556,
+    2118,
+    80,
+    21
+   ]
+  }
+ ],
+ "aro": [
+  {
+   "page": 1,
+   "image": "pages/aro_p001.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Boen",
+   "target": "../boen/?page=1",
+   "box": [
+    161,
+    3433,
+    58,
+    18
+   ]
+  }
+ ],
+ "ash": [],
+ "audrie": [],
+ "aurora": [
+  {
+   "page": 2,
+   "image": "pages/aurora_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Ghost (2022)",
+   "target": "../ghost-cyphermancer/?page=1",
+   "box": [
+    1438,
+    2393,
+    68,
+    20
+   ]
+  },
+  {
+   "page": 4,
+   "image": "pages/aurora_p004.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Eothwyn",
+   "target": "../eothwyn/?page=1",
+   "box": [
+    1920,
+    3433,
+    95,
+    23
+   ]
+  }
+ ],
+ "baelfyre": [
+  {
+   "page": 2,
+   "image": "../images/baelfyre_p2.jpg",
+   "imgW": 2200,
+   "imgH": 3621,
+   "name": "Joren Binder",
+   "target": "../joren-binder/?page=1",
+   "box": [
+    1154,
+    1853,
+    180,
+    20
+   ]
+  },
+  {
+   "page": 2,
+   "image": "../images/baelfyre_p2.jpg",
+   "imgW": 2200,
+   "imgH": 3621,
+   "name": "Amitreene/Roxanne",
+   "target": "../amitreene/?page=1",
+   "box": [
+    72,
+    2017,
+    142,
+    20
+   ]
+  },
+  {
+   "page": 2,
+   "image": "../images/baelfyre_p2.jpg",
+   "imgW": 2200,
+   "imgH": 3621,
+   "name": "Barrus Oakenfoot",
+   "target": "../barrus-oakenfoot/?page=1",
+   "box": [
+    1736,
+    2017,
+    239,
+    20
+   ]
+  },
+  {
+   "page": 2,
+   "image": "../images/baelfyre_p2.jpg",
+   "imgW": 2200,
+   "imgH": 3621,
+   "name": "Chiwyll Montjoye",
+   "target": "../chiwyll-montjoye/?page=1",
+   "box": [
+    77,
+    2834,
+    246,
+    20
+   ]
+  },
+  {
+   "page": 2,
+   "image": "../images/baelfyre_p2.jpg",
+   "imgW": 2200,
+   "imgH": 3621,
+   "name": "Juniper",
+   "target": "../juniper/?page=1",
+   "box": [
+    1856,
+    2834,
+    106,
+    20
+   ]
+  },
+  {
+   "page": 4,
+   "image": "../images/baelfyre_p4.jpg",
+   "imgW": 2200,
+   "imgH": 5654,
+   "name": "Grimshaw",
+   "target": "../grimshaw/?page=1",
+   "box": [
+    147,
+    5521,
+    108,
+    18
+   ]
+  },
+  {
+   "page": 29,
+   "image": "../images/baelfyre_p29.jpg",
+   "imgW": 2200,
+   "imgH": 5161,
+   "name": "Melborne Frahma",
+   "target": "../melborne-frahma/?page=1",
+   "box": [
+    721,
+    315,
+    102,
+    18
+   ]
+  },
+  {
+   "page": 33,
+   "image": "../images/baelfyre_p33.jpg",
+   "imgW": 2200,
+   "imgH": 5161,
+   "name": "Trish Tesper",
+   "target": "../trish/?page=1",
+   "box": [
+    139,
+    2200,
+    59,
+    18
+   ]
+  },
+  {
+   "page": 34,
+   "image": "../images/baelfyre_p34.jpg",
+   "imgW": 2200,
+   "imgH": 5161,
+   "name": "Lucius",
+   "target": "../lucius/?page=1",
+   "box": [
+    216,
+    4960,
+    72,
+    20
+   ]
+  },
+  {
+   "page": 40,
+   "image": "../images/baelfyre_p40.jpg",
+   "imgW": 2200,
+   "imgH": 5161,
+   "name": "Sparrow",
+   "target": "../sparrow/?page=1",
+   "box": [
+    672,
+    281,
+    94,
+    23
+   ]
+  },
+  {
+   "page": 46,
+   "image": "../images/baelfyre_p46.jpg",
+   "imgW": 2200,
+   "imgH": 5161,
+   "name": "Brothar Hammerstein",
+   "target": "../brothar/?page=1",
+   "box": [
+    206,
+    2064,
+    245,
+    20
+   ]
+  },
+  {
+   "page": 47,
+   "image": "../images/baelfyre_p47.jpg",
+   "imgW": 2200,
+   "imgH": 5161,
+   "name": "Kal Blackbow",
+   "target": "../kal-longbow/?page=1",
+   "box": [
+    243,
+    1962,
+    30,
+    18
+   ]
+  },
+  {
+   "page": 56,
+   "image": "../images/baelfyre_p56.jpg",
+   "imgW": 2200,
+   "imgH": 5161,
+   "name": "Finn Thunderfoot",
+   "target": "../finn-thunderfoot/?page=1",
+   "box": [
+    75,
+    2070,
+    63,
+    18
+   ]
+  },
+  {
+   "page": 56,
+   "image": "../images/baelfyre_p56.jpg",
+   "imgW": 2200,
+   "imgH": 5161,
+   "name": "Sir Cupcake Brownie",
+   "target": "../cupcake/?page=1",
+   "box": [
+    72,
+    3732,
+    194,
+    23
+   ]
+  },
+  {
+   "page": 72,
+   "image": "../images/baelfyre_p72.jpg",
+   "imgW": 2200,
+   "imgH": 5161,
+   "name": "Sandra Tesper",
+   "target": "../sandra/?page=1",
+   "box": [
+    1150,
+    2881,
+    76,
+    18
+   ]
+  },
+  {
+   "page": 72,
+   "image": "../images/baelfyre_p72.jpg",
+   "imgW": 2200,
+   "imgH": 5161,
+   "name": "Wilziver Tinkertop",
+   "target": "../wilziver/?page=1",
+   "box": [
+    1238,
+    2915,
+    87,
+    20
+   ]
+  },
+  {
+   "page": 72,
+   "image": "../images/baelfyre_p72.jpg",
+   "imgW": 2200,
+   "imgH": 5161,
+   "name": "Illy Duchade",
+   "target": "../illy-duchade/?page=1",
+   "box": [
+    1442,
+    2949,
+    78,
+    18
+   ]
+  },
+  {
+   "page": 72,
+   "image": "../images/baelfyre_p72.jpg",
+   "imgW": 2200,
+   "imgH": 5161,
+   "name": "Sukoshi Senshi",
+   "target": "../sukoshi/?page=1",
+   "box": [
+    1230,
+    2983,
+    96,
+    18
+   ]
+  },
+  {
+   "page": 72,
+   "image": "../images/baelfyre_p72.jpg",
+   "imgW": 2200,
+   "imgH": 5161,
+   "name": "Benkosh Branchbinder",
+   "target": "../benkosh/?page=1",
+   "box": [
+    1465,
+    2983,
+    104,
+    18
+   ]
+  },
+  {
+   "page": 86,
+   "image": "../images/baelfyre_p86.jpg",
+   "imgW": 2200,
+   "imgH": 5161,
+   "name": "Valseria",
+   "target": "../valseria/?page=1",
+   "box": [
+    551,
+    2732,
+    84,
+    18
+   ]
+  },
+  {
+   "page": 86,
+   "image": "../images/baelfyre_p86.jpg",
+   "imgW": 2200,
+   "imgH": 5161,
+   "name": "Alkaid",
+   "target": "../alkaid/?page=1",
+   "box": [
+    895,
+    2766,
+    64,
+    18
+   ]
+  },
+  {
+   "page": 88,
+   "image": "../images/baelfyre_p88.jpg",
+   "imgW": 2200,
+   "imgH": 5161,
+   "name": "Nash",
+   "target": "../nash/?page=1",
+   "box": [
+    1151,
+    666,
+    60,
+    23
+   ]
+  },
+  {
+   "page": 98,
+   "image": "../images/baelfyre_p98.jpg",
+   "imgW": 2200,
+   "imgH": 5161,
+   "name": "Dimnora",
+   "target": "../dimnora/?page=1",
+   "box": [
+    123,
+    869,
+    95,
+    20
+   ]
+  },
+  {
+   "page": 98,
+   "image": "../images/baelfyre_p98.jpg",
+   "imgW": 2200,
+   "imgH": 5161,
+   "name": "Gorvek",
+   "target": "../gorvek/?page=1",
+   "box": [
+    1150,
+    734,
+    78,
+    18
+   ]
+  },
+  {
+   "page": 134,
+   "image": "../images/baelfyre_p134.jpg",
+   "imgW": 2200,
+   "imgH": 6781,
+   "name": "Ragnar The Red",
+   "target": "../ragnar/?page=1",
+   "box": [
+    288,
+    2952,
+    79,
+    23
+   ]
+  },
+  {
+   "page": 136,
+   "image": "../images/baelfyre_p136.jpg",
+   "imgW": 2200,
+   "imgH": 6781,
+   "name": "Edwin Caldwell",
+   "target": "../edwin-caldwell/?page=1",
+   "box": [
+    1151,
+    2779,
+    62,
+    18
+   ]
+  },
+  {
+   "page": 145,
+   "image": "../images/baelfyre_p145.jpg",
+   "imgW": 2200,
+   "imgH": 5553,
+   "name": "Strumn Lyonsblade",
+   "target": "../strumn-lyonsblade/?page=1",
+   "box": [
+    142,
+    349,
+    217,
+    24
+   ]
+  },
+  {
+   "page": 220,
+   "image": "../images/baelfyre_p220.jpg",
+   "imgW": 2200,
+   "imgH": 5572,
+   "name": "Melbrek Ironbrow",
+   "target": "../melbrek/?page=1",
+   "box": [
+    237,
+    1315,
+    90,
+    18
+   ]
+  },
+  {
+   "page": 284,
+   "image": "../images/baelfyre_p284.jpg",
+   "imgW": 2200,
+   "imgH": 4344,
+   "name": "Janek Jágr",
+   "target": "../janek/?page=1",
+   "box": [
+    252,
+    836,
+    64,
+    18
+   ]
+  },
+  {
+   "page": 286,
+   "image": "../images/baelfyre_p286.jpg",
+   "imgW": 2200,
+   "imgH": 4344,
+   "name": "Ignatius Foregard",
+   "target": "../ignatius/?page=1",
+   "box": [
+    357,
+    3153,
+    89,
+    23
+   ]
+  }
+ ],
+ "baelish": [
+  {
+   "page": 2,
+   "image": "pages/baelish_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Kitana",
+   "target": "../kitana/?page=1",
+   "box": [
+    478,
+    3386,
+    66,
+    31
+   ]
+  }
+ ],
+ "barrackas": [
+  {
+   "page": 2,
+   "image": "pages/barrackas_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Telumar VIM",
+   "target": "../telumar/?page=1",
+   "box": [
+    375,
+    1421,
+    90,
+    20
+   ]
+  }
+ ],
+ "boen": [
+  {
+   "page": 2,
+   "image": "pages/boen_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Aro",
+   "target": "../aro/?page=1",
+   "box": [
+    186,
+    1421,
+    36,
+    18
+   ]
+  },
+  {
+   "page": 2,
+   "image": "pages/boen_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Claude Haze",
+   "target": "../claude/?page=1",
+   "box": [
+    434,
+    3433,
+    73,
+    18
+   ]
+  },
+  {
+   "page": 2,
+   "image": "pages/boen_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Thicky Nicky",
+   "target": "../nicky/?page=1",
+   "box": [
+    569,
+    3433,
+    44,
+    18
+   ]
+  }
+ ],
+ "brothar": [],
+ "cassi": [
+  {
+   "page": 1,
+   "image": "pages/cassi_p001.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Rewena",
+   "target": "../rewena/?page=1",
+   "box": [
+    481,
+    1421,
+    80,
+    18
+   ]
+  }
+ ],
+ "cassian": [],
+ "chance": [],
+ "chiwyll-montjoye": [
+  {
+   "page": 3,
+   "image": "pages/chiwyll-montjoye_p003.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Grimshaw",
+   "target": "../grimshaw/?page=1",
+   "box": [
+    924,
+    3399,
+    107,
+    18
+   ]
+  },
+  {
+   "page": 3,
+   "image": "pages/chiwyll-montjoye_p003.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Strumn Lyonsblade",
+   "target": "../strumn-lyonsblade/?page=1",
+   "box": [
+    304,
+    3433,
+    216,
+    23
+   ]
+  }
+ ],
+ "claude": [],
+ "cordelia": [],
+ "davari": [],
+ "dimnora": [
+  {
+   "page": 1,
+   "image": "pages/dimnora_p001.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Gorvek",
+   "target": "../gorvek/?page=1",
+   "box": [
+    1233,
+    3399,
+    81,
+    20
+   ]
+  }
+ ],
+ "dionysus": [
+  {
+   "page": 3,
+   "image": "pages/dionysus_p003.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Morai-Aislin",
+   "target": "../morai/?page=1",
+   "box": [
+    1117,
+    1421,
+    66,
+    18
+   ]
+  }
+ ],
+ "edwin-caldwell": [],
+ "ember": [],
+ "emeritus": [
+  {
+   "page": 2,
+   "image": "pages/emeritus_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Aurora",
+   "target": "../aurora/?page=1",
+   "box": [
+    1040,
+    1421,
+    78,
+    18
+   ]
+  },
+  {
+   "page": 2,
+   "image": "pages/emeritus_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Ghost (2022)",
+   "target": "../ghost-cyphermancer/?page=1",
+   "box": [
+    1719,
+    2427,
+    65,
+    18
+   ]
+  }
+ ],
+ "fenris": [
+  {
+   "page": 2,
+   "image": "pages/fenris_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Baalmar the Disgrace",
+   "target": "../baalmar/?page=1",
+   "box": [
+    1404,
+    3394,
+    92,
+    18
+   ]
+  }
+ ],
+ "frohmin": [],
+ "gaelin": [
+  {
+   "page": 2,
+   "image": "pages/gaelin_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Alt Sherfinger",
+   "target": "../alt/?page=1",
+   "box": [
+    70,
+    1421,
+    33,
+    20
+   ]
+  },
+  {
+   "page": 3,
+   "image": "pages/gaelin_p003.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Ragnur Starkaxe",
+   "target": "../ragnur/?page=1",
+   "box": [
+    913,
+    4709,
+    78,
+    23
+   ]
+  },
+  {
+   "page": 3,
+   "image": "pages/gaelin_p003.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Kyro",
+   "target": "../kyro/?page=1",
+   "box": [
+    1184,
+    4709,
+    52,
+    23
+   ]
+  }
+ ],
+ "ghost-2023": [],
+ "gorvek": [
+  {
+   "page": 1,
+   "image": "pages/gorvek_p001.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Dimnora",
+   "target": "../dimnora/?page=1",
+   "box": [
+    324,
+    4709,
+    90,
+    18
+   ]
+  }
+ ],
+ "grail": [
+  {
+   "page": 1,
+   "image": "pages/grail_p001.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Nyx",
+   "target": "../nyx/?page=1",
+   "box": [
+    645,
+    4670,
+    40,
+    23
+   ]
+  },
+  {
+   "page": 2,
+   "image": "pages/grail_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Orion of Ostoya",
+   "target": "../orion/?page=1",
+   "box": [
+    2006,
+    2084,
+    64,
+    20
+   ]
+  }
+ ],
+ "grimshaw": [
+  {
+   "page": 6,
+   "image": "pages/grimshaw_p006.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Chiwyll Montjoye",
+   "target": "../chiwyll-montjoye/?page=1",
+   "box": [
+    919,
+    1387,
+    187,
+    23
+   ]
+  }
+ ],
+ "ivek": [
+  {
+   "page": 2,
+   "image": "pages/ivek_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Thicky Nicky",
+   "target": "../nicky/?page=1",
+   "box": [
+    445,
+    4709,
+    144,
+    23
+   ]
+  },
+  {
+   "page": 4,
+   "image": "pages/ivek_p004.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Claude Haze",
+   "target": "../claude/?page=1",
+   "box": [
+    1323,
+    3433,
+    78,
+    18
+   ]
+  }
+ ],
+ "joren-binder": [
+  {
+   "page": 6,
+   "image": "pages/joren-binder_p006.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Amitreene/Roxanne",
+   "target": "../amitreene/?page=1",
+   "box": [
+    1609,
+    2393,
+    116,
+    20
+   ]
+  }
+ ],
+ "julian": [],
+ "juniper": [],
+ "kilxius": [],
+ "kitana": [
+  {
+   "page": 2,
+   "image": "pages/kitana_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Baelish Mapleleaf",
+   "target": "../baelish/?page=1",
+   "box": [
+    1356,
+    2427,
+    81,
+    20
+   ]
+  }
+ ],
+ "listen-wind": [],
+ "lorel": [
+  {
+   "page": 1,
+   "image": "pages/lorel_p001.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Aeren",
+   "target": "../aeren/?page=1",
+   "box": [
+    561,
+    1421,
+    79,
+    18
+   ]
+  }
+ ],
+ "melbrek": [],
+ "nash": [
+  {
+   "page": 2,
+   "image": "pages/nash_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Kal Blackbow",
+   "target": "../kal-longbow/?page=1",
+   "box": [
+    903,
+    3399,
+    143,
+    18
+   ]
+  }
+ ],
+ "nesta": [
+  {
+   "page": 2,
+   "image": "pages/nesta_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Shen Wu Long",
+   "target": "../shen-wu/?page=1",
+   "box": [
+    1258,
+    1112,
+    168,
+    23
+   ]
+  }
+ ],
+ "nicky": [],
+ "nyx": [],
+ "otto": [],
+ "percival": [
+  {
+   "page": 2,
+   "image": "pages/percival_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Ash",
+   "target": "../ash/?page=1",
+   "box": [
+    491,
+    1112,
+    37,
+    18
+   ]
+  }
+ ],
+ "raella": [
+  {
+   "page": 1,
+   "image": "pages/raella_p001.jpg",
+   "imgW": 2200,
+   "imgH": 4530,
+   "name": "Zilrean",
+   "target": "../zilrean/?page=1",
+   "box": [
+    546,
+    4400,
+    80,
+    20
+   ]
+  }
+ ],
+ "ragnar": [],
+ "ragnur": [],
+ "raven": [
+  {
+   "page": 5,
+   "image": "pages/raven_p005.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Anguish",
+   "target": "../anguish/?page=1",
+   "box": [
+    368,
+    1421,
+    91,
+    23
+   ]
+  },
+  {
+   "page": 6,
+   "image": "pages/raven_p006.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Katya Grey",
+   "target": "../katya/?page=1",
+   "box": [
+    1429,
+    3399,
+    63,
+    23
+   ]
+  }
+ ],
+ "rewena": [
+  {
+   "page": 1,
+   "image": "pages/rewena_p001.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Cassi",
+   "target": "../cassi/?page=1",
+   "box": [
+    507,
+    1421,
+    54,
+    18
+   ]
+  }
+ ],
+ "sabiira": [
+  {
+   "page": 1,
+   "image": "pages/sabiira_p001.jpg",
+   "imgW": 2200,
+   "imgH": 4530,
+   "name": "Shamash",
+   "target": "../shamash/?page=1",
+   "box": [
+    1774,
+    4400,
+    98,
+    18
+   ]
+  }
+ ],
+ "shamash": [
+  {
+   "page": 2,
+   "image": "pages/shamash_p002.jpg",
+   "imgW": 2200,
+   "imgH": 3524,
+   "name": "Sabiira",
+   "target": "../sabiira/?page=1",
+   "box": [
+    1776,
+    1146,
+    79,
+    18
+   ]
+  }
+ ],
+ "sparrow": [],
+ "stray-wolf": [
+  {
+   "page": 2,
+   "image": "pages/stray-wolf_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Oakheart Torin",
+   "target": "../torin/?page=1",
+   "box": [
+    1841,
+    2388,
+    54,
+    18
+   ]
+  }
+ ],
+ "telumar": [
+  {
+   "page": 2,
+   "image": "pages/telumar_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Barrackas",
+   "target": "../barrackas/?page=1",
+   "box": [
+    354,
+    4709,
+    114,
+    18
+   ]
+  }
+ ],
+ "thaltis": [
+  {
+   "page": 1,
+   "image": "pages/thaltis_p001.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Zilrean",
+   "target": "../zilrean/?page=1",
+   "box": [
+    426,
+    4670,
+    76,
+    18
+   ]
+  }
+ ],
+ "thrax": [
+  {
+   "page": 5,
+   "image": "pages/thrax_p005.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Zafred the War Duke",
+   "target": "../zafred-the-war-duke/?page=1",
+   "box": [
+    1514,
+    2422,
+    76,
+    18
+   ]
+  }
+ ],
+ "torin": [],
+ "tyrril": [
+  {
+   "page": 3,
+   "image": "pages/tyrril_p003.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Selene Selwyn",
+   "target": "../selene/?page=1",
+   "box": [
+    186,
+    3428,
+    76,
+    20
+   ]
+  }
+ ],
+ "vaelric": [
+  {
+   "page": 1,
+   "image": "pages/vaelric_p001.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Otto",
+   "target": "../otto/?page=1",
+   "box": [
+    1221,
+    2388,
+    44,
+    18
+   ]
+  },
+  {
+   "page": 1,
+   "image": "pages/vaelric_p001.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Aranel Stockmere",
+   "target": "../aranel-stockmere/?page=1",
+   "box": [
+    395,
+    4670,
+    68,
+    18
+   ]
+  },
+  {
+   "page": 1,
+   "image": "pages/vaelric_p001.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Raphaella Nighthill",
+   "target": "../raphaella-nighthill/?page=1",
+   "box": [
+    702,
+    4670,
+    206,
+    23
+   ]
+  },
+  {
+   "page": 8,
+   "image": "pages/vaelric_p008.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Theryn the Stormbound",
+   "target": "../theryn/?page=1",
+   "box": [
+    847,
+    3394,
+    80,
+    23
+   ]
+  }
+ ],
+ "valseria": [
+  {
+   "page": 2,
+   "image": "pages/valseria_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Alkaid",
+   "target": "../alkaid/?page=1",
+   "box": [
+    399,
+    3365,
+    70,
+    20
+   ]
+  },
+  {
+   "page": 2,
+   "image": "pages/valseria_p002.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Kal Blackbow",
+   "target": "../kal-longbow/?page=1",
+   "box": [
+    1581,
+    3365,
+    144,
+    18
+   ]
+  }
+ ],
+ "vathok": [
+  {
+   "page": 8,
+   "image": "pages/vathok_p008.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Alenia",
+   "target": "../alenia/?page=1",
+   "box": [
+    1904,
+    3394,
+    70,
+    20
+   ]
+  },
+  {
+   "page": 8,
+   "image": "pages/vathok_p008.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "James",
+   "target": "../james/?page=1",
+   "box": [
+    1354,
+    3428,
+    74,
+    18
+   ]
+  }
+ ],
+ "vyek": [],
+ "vyrion": [
+  {
+   "page": 11,
+   "image": "pages/vyrion_p011.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Aranel Stockmere",
+   "target": "../aranel-stockmere/?page=1",
+   "box": [
+    1140,
+    1418,
+    68,
+    18
+   ]
+  },
+  {
+   "page": 11,
+   "image": "pages/vyrion_p011.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Raphaella Nighthill",
+   "target": "../raphaella-nighthill/?page=1",
+   "box": [
+    1272,
+    1418,
+    109,
+    23
+   ]
+  }
+ ],
+ "wilhelm": [],
+ "zephyr": [],
+ "zexal": [],
+ "zilrean": [
+  {
+   "page": 1,
+   "image": "pages/zilrean_p001.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Joe Surly",
+   "target": "../joe/?page=1",
+   "box": [
+    682,
+    3428,
+    107,
+    23
+   ]
+  },
+  {
+   "page": 1,
+   "image": "pages/zilrean_p001.jpg",
+   "imgW": 2200,
+   "imgH": 4800,
+   "name": "Thaltis",
+   "target": "../thaltis/?page=1",
+   "box": [
+    216,
+    4704,
+    71,
+    18
+   ]
+  }
+ ]
+}

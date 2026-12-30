@@ -456,6 +456,10 @@
     }
 
     if (options.scroll) scrollToRead();
+
+    if (window.CaptionLinks && typeof window.CaptionLinks.refresh === "function") {
+      window.CaptionLinks.refresh();
+    }
   }
 
   function go(page) {

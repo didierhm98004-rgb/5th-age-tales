@@ -548,6 +548,45 @@ body.home .lede {
   background: #2a261f;
 }
 
+.caption-link-wrap {
+  position: relative;
+  display: block;
+  line-height: 0;
+}
+
+.stage.is-fit .caption-link-wrap {
+  width: 100%;
+  max-width: 100%;
+}
+
+.stage.is-full .caption-link-wrap {
+  width: max-content;
+  max-width: none;
+}
+
+.caption-link {
+  position: absolute;
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: transparent;
+  text-decoration: none;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.caption-link:focus {
+  outline: none;
+}
+
+.caption-link:focus-visible {
+  outline: 2px solid rgba(198, 165, 106, 0.9);
+  outline-offset: 1px;
+}
+
 .stage.is-fit {
   overflow: hidden;
 }
